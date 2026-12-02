@@ -23,7 +23,7 @@
   #block(fill: panel, inset: (x: 16pt, y: 14pt), radius: 2pt, width: 88%)[
     #set text(size: 14pt)
     #text(fill: accent)[>] here is a folder of raw data, my prof's opinions on figures,
-    and a colleague who leaves in two weeks.
+    and a project i take over from a colleague next week.
     #v(0.4em)
     #text(fill: accent)[> help.]
   ]
@@ -89,6 +89,36 @@
 
 // ══ 01. head and body ═════════════════════════════════════════════════
 
+#slide(section: "01. chat or agent")[
+  #v(0.3cm)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 1.2cm,
+    {
+      text(size: 17pt, fill: accent)[the chat]
+      v(0.15em)
+      text(size: 10pt, fill: muted)[you carry everything in and out]
+      v(0.6em)
+      b([copy in the data, copy out the code], size: 12.5pt)
+      b([paste the error, paste the fix], size: 12.5pt)
+      b([great for reading papers and writing a brief], size: 12.5pt)
+    },
+    {
+      text(size: 17pt, fill: accent)[the agent]
+      v(0.15em)
+      text(size: 10pt, fill: muted)[it walks over to the data itself]
+      v(0.6em)
+      b([reads the folder, runs the script], size: 12.5pt)
+      b([looks at its own plot, fixes it], size: 12.5pt)
+      b([the tedious one-off you keep postponing], size: 12.5pt)
+    },
+  )
+  #v(0.35cm)
+  #prompt([live: same question, same folder of raw files. once in the chat, once in claude code.], size: 12pt)
+  #v(0.2cm)
+  #note[my default loop: the chat writes the markdown brief, the agent executes it. more on my setup in a minute.]
+]
+
 #slide(section: "01. head and body")[
   #v(0.3cm)
   #grid(
@@ -119,43 +149,13 @@
   #note[same head, different body, different animal. most of today is about the body.]
 ]
 
-#slide(section: "01. chat or agent")[
-  #v(0.3cm)
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 1.2cm,
-    {
-      text(size: 17pt, fill: accent)[the chat]
-      v(0.15em)
-      text(size: 10pt, fill: muted)[you carry everything in and out]
-      v(0.6em)
-      b([copy in the data, copy out the code], size: 12.5pt)
-      b([paste the error, paste the fix], size: 12.5pt)
-      b([great for reading papers and writing a brief], size: 12.5pt)
-    },
-    {
-      text(size: 17pt, fill: accent)[the agent]
-      v(0.15em)
-      text(size: 10pt, fill: muted)[it walks over to the data itself]
-      v(0.6em)
-      b([reads the folder, runs the script], size: 12.5pt)
-      b([looks at its own plot, fixes it], size: 12.5pt)
-      b([the tedious one-off you keep postponing], size: 12.5pt)
-    },
-  )
-  #v(0.35cm)
-  #prompt([live: same question, same folder of raw files. once in the chat, once in claude code.], size: 12pt)
-  #v(0.2cm)
-  #note[my default loop: the chat writes the markdown brief, the agent executes it. next slide.]
-]
-
 #slide(section: "01. my setup, in one slide")[
   #v(0.1cm)
   #table-panel(
     keyw: 9.5em, size: 12pt,
     text(fill: accent)[phone], [the claude app. thinking out loud, planning, the brief. on the train, on a walk],
     text(fill: accent)[desktop app], [reading papers, research, longer briefs, artifacts],
-    text(fill: accent)[claude code], [the work: in the repo, on the cluster, in the proposal folder],
+    text(fill: accent)[claude code], [the work: in the repo, on the compute cluster, in the proposal folder],
     text(fill: accent)[context], [CLAUDE.md, skills, the journal #text(fill: muted)[— blocks 02 and 05]],
     text(fill: accent)[model], [the newest opus, effort on high. i change the prompt far more often than the model],
   )
@@ -178,7 +178,9 @@
     text(fill: accent)[claude code], [the agent in a terminal. most of my work happens here],
   )
   #v(0.35cm)
-  #note[the team plan for scientists includes all of it. connectors and custom skills are switched off\ until an admin switches them on. ask.]
+  #note(size: 11pt)[the team plan for scientists includes all of it. an admin switches featured connectors and skills\
+  on or off for the whole team. a connector that needs a login: each of you signs in with your own account.\
+  your own skills: you add them in your own app, if the team allows it. admins can add a skill for everyone.]
 ]
 
 #slide(section: "01. swap the head, swap the body")[
@@ -231,7 +233,8 @@
   #note[a hundred times cheaper, under half the pass rate. for the plotting script: fine.\
   for the analysis with your name on it: think about it.]
   #v(0.1cm)
-  #note(size: 9.5pt)[deepseek row as read on air. the leaderboard moves: developer.android.com/bench]
+  #note(size: 9.5pt)[pass: share of tasks fully solved, every check green. completion: how much of each task got done, 0--1.\
+  deepseek row as read on air. the leaderboard moves: developer.android.com/bench]
 ]
 
 #slide(section: "01. where to compare")[
@@ -244,9 +247,9 @@
   )
   #v(0.45cm)
   #b([same model name, different model],
-    sub: [in our cluster assistant, the cheapest openrouter provider (fp4) silently dropped tool-call arguments. we now route by quantization], size: 13pt)
+    sub: [in atlas, our e-conversion assistant, the cheapest openrouter provider (fp4) silently dropped tool-call arguments. we now route by quantization], size: 13pt)
   #opt[
-    #b([could the cluster host a head for all of us?],
+    #b([could e-conversion host a head for all of us?],
       sub: [one model on our own hardware, behind whatever body you like. something to discuss, not a promise], size: 13pt)
   ]
   #v(0.2cm)
@@ -254,16 +257,19 @@
 ]
 
 #slide(section: "01. curated beats more")[
-  #v(0.8cm)
+  #v(0.5cm)
   #align(center)[
-    #big[curated beats more]
-    #v(0.35cm)
-    #note(size: 13pt)[what holds for training a model holds for its context]
+    #text(size: 18pt, fill: accent)["more data beats clever algorithms,\ but better data beats more data."]
+    #v(0.2cm)
+    #note[— peter norvig]
   ]
-  #v(0.8cm)
-  #b([200 pages of pdf in the chat], sub: [it reads all of it. it weighs none of it], size: 14pt)
-  #b([one page: what matters, what is ground truth, what not to touch], sub: [this is what a CLAUDE.md is], size: 14pt)
-  #b([garbage in is still garbage out], sub: [it just comes out faster, and better formatted], size: 14pt)
+  #v(0.6cm)
+  #b([the same holds for context], sub: [200 pages of pdf in the chat: it reads all of it and weighs none of it], size: 14pt)
+  #b([one page of what matters beats the whole folder], sub: [what is ground truth, what it must not touch, how we do things here], size: 14pt)
+  #v(0.3cm)
+  #rule()
+  #v(0.3cm)
+  #note[how to give it better context in practice: CLAUDE.md, skills, connectors, handovers.\ that is most of the rest of this workshop.]
 ]
 
 #slide(section: "01. what it is")[
@@ -326,18 +332,34 @@
       #text(size: 11.5pt)[how it talks to me. always loaded.]
     ],
     block(fill: panel, inset: 11pt, radius: 2pt, width: 92%)[
-      #text(size: 13pt, fill: accent)[impedance/CLAUDE.md #h(1em) #text(size: 10pt, fill: muted)[domain]]
+      #text(size: 13pt, fill: accent)[proposals/CLAUDE.md #h(1em) #text(size: 10pt, fill: muted)[domain]]
       #v(0.2em)
-      #text(size: 11.5pt)[how it works in my field. one per kind of work.]
+      #text(size: 11.5pt)[how it writes in my field. one per kind of work.]
     ],
     block(fill: panel, inset: 11pt, radius: 2pt, width: 84%)[
-      #text(size: 13pt, fill: accent)[sample-b7/CLAUDE.md #h(1em) #text(size: 10pt, fill: muted)[task]]
+      #text(size: 13pt, fill: accent)[msca-2026/CLAUDE.md #h(1em) #text(size: 10pt, fill: muted)[task]]
       #v(0.2em)
       #text(size: 11.5pt)[what is ground truth here, and what it must not touch.]
     ],
   )
   #v(0.4cm)
   #note[they stack. the narrow file wins.]
+]
+
+#slide(section: "02. level 2 — a domain: proposals")[
+  #v(0.15cm)
+  #excerpt(
+    [proposals/CLAUDE.md #h(0.5em) #text(fill: dim)[(excerpt, dec 2026)]], size: 11pt,
+    [#cmd[] "add X" means the document should contain X in the right place. not a new paragraph.],
+    [#cmd[] space is zero-sum. if an addition pushes a section over, name what to cut.],
+    [#cmd[] if my comment conflicts with something established earlier, say so and ask.],
+    [#cmd[] never use negation-then-correction: "it is not X, it is Y". state the claim.],
+    [#cmd[] no em-dashes. active voice, always. open with the claim.],
+    [#cmd[] never invent results, numbers, partners, citations, dates. leave \\todo{} instead.],
+    [#cmd[] never edit any .bib file. i manage citations. flag what is missing.],
+  )
+  #v(0.4cm)
+  #note[every review comment i got tired of receiving. the writing-voice section was distilled\ by the agent from my own proposals, then corrected by me.]
 ]
 
 #slide(section: "02. a CLAUDE.md for a lab project")[
@@ -363,7 +385,7 @@
     text(fill: accent)[/wiki], [reads our group pages on collab. writes only after i approve the diff],
     text(fill: accent)[/hpc], [slurm: submit, status, sync, fetch #text(size: 9.5pt, fill: muted)[— github.com/PicoCentauri/hpc-tools]],
     text(fill: accent)[zotero], [my library as context. it cites what i have actually read],
-    text(fill: accent)[eLabFTW], [the lab notebook, through the cluster's mcp proxy. #text(fill: accent)[next slide]],
+    text(fill: accent)[eLabFTW], [the lab notebook, through e-conversion's mcp proxy. #text(fill: accent)[next slide]],
   )
   #v(0.4cm)
   #b([a #text(fill: accent)[skill] is a CLAUDE.md with a name and a trigger],
@@ -374,12 +396,12 @@
 
 #slide(section: "02. the lab notebook as a connector")[
   #v(0.2cm)
-  #b([the cluster runs an mcp server for eLabFTW],
+  #b([e-conversion runs an mcp server for eLabFTW],
     sub: [behind a registration page: paste your eLabFTW url and api key once, get a personal mcp url, valid 30 days], size: 13.5pt)
   #b([three profiles: read-only, hybrid, full],
     sub: [read-only browses and searches. hybrid adds publishing and metadata. start read-only], size: 13.5pt)
   #b([add the url as a connector in claude, or use it inside atlas],
-    sub: [atlas also knows the cluster's papers and people. same setup for datatagger], size: 13.5pt)
+    sub: [atlas also knows e-conversion's papers and people. same setup for datatagger], size: 13.5pt)
   #v(0.3cm)
   #prompt([> find last month's impedance runs on sample b7, plot them in our style,\
    #h(1.05em) attach the figure to the experiment, and tell me what you changed.], size: 12.5pt)
@@ -435,12 +457,12 @@
 ]
 
 #task(
-  "03. your instruments — 10 minutes",
+  "03. your instruments — a discussion, 7 minutes",
   [> which of your instruments takes commands from a computer?],
   b([where could an agent run the next variation for you?], sub: [a temperature series, a potential sweep, an overnight repeat], size: 14pt),
   b([where should it only watch?], sub: [monitoring, logging into eLabFTW, flagging drift], size: 14pt),
   b([where must it never touch?], size: 14pt),
-  ends: [two columns on the flipchart: takes commands / does not. we use it again in block 06.],
+  ends: [open discussion. i take notes, we come back to them in block 06.],
 )
 
 
@@ -500,6 +522,8 @@
   #v(0.5cm)
   #b([the description is the trigger], sub: [it decides when the skill loads. write it like a search query], size: 13pt)
   #b([the body is your prof], sub: [every correction you made today becomes one line], size: 13pt)
+  #v(0.1cm)
+  #note(size: 11pt)[more skills to read and steal: skills/ in this repo · github.com/anthropics/skills ·\ the skills list in your claude settings]
 ]
 
 #task(

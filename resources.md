@@ -30,6 +30,8 @@ this field moves monthly, so check again before you rely on any of it.
 
 - OpenSpec, spec-driven development for coding agents: https://github.com/Fission-AI/OpenSpec
 - The three levels of CLAUDE.md, with my real files: [`templates/claude-md`](templates/claude-md)
+- More skills to read and adapt: https://github.com/anthropics/skills (in Claude Code:
+  `/plugin marketplace add anthropics/skills`), and [`skills/`](skills) in this repo
 
 ## instruments
 

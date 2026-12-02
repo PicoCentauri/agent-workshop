@@ -22,9 +22,9 @@ Every block is a short talk that ends either on the flipchart or in your own age
 | # | block | min | ends with |
 | --- | --- | --- | --- |
 | 00 | who is in the room | 10 | sticky notes: what you use it for, where you are uncomfortable |
-| 01 | head and body: my setup, chat vs. agent, open models, curated context | 19 | a game: how many questions until it is wrong in your field? |
-| 02 | extending it: CLAUDE.md, skills, MCP servers, eLabFTW, artifacts | 12 | |
-| 03 | agents at the instrument | 10 | flipchart: which instruments take commands? |
+| 01 | chat vs. agent, head and body, my setup, open models, curated context | 19 | a game: how many questions until it is wrong in your field? |
+| 02 | extending it: CLAUDE.md, skills, MCP servers, eLabFTW, artifacts | 13 | |
+| 03 | agents at the instrument | 9 | discussion: which instruments take commands? |
 | 04 | **your turn: a plotting skill** | 25 | [`exercises/01-plot-skill`](exercises/01-plot-skill) |
 | 05 | memory and handover | 20 | [`exercises/02-handover`](exercises/02-handover) |
 | 06 | the team knowledge base | 19 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base) |
@@ -35,7 +35,8 @@ artifact stretch and a few slides, and the speaker notes say which blocks to sho
 
 ## What you need
 
-- the Claude desktop app or claude.ai, and ideally [Claude Code](https://claude.com/claude-code)
+- the Claude desktop app and [Claude Code](https://claude.com/claude-code)
+- raw data of your own you would like to plot, and a project folder for the handover
 - for exercise 01: Python with numpy and matplotlib (the agent can install them)
 - pairs are fine: one working agent per pair is enough
 
