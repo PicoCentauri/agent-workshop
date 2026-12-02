@@ -772,6 +772,27 @@
   ends: [slides, exercises and skills: #cfg.repo],
 )
 
+#slide(section: "further reading")[
+  #v(0.05cm)
+  #let r(who, what, where) = {
+    grid(columns: (1fr,), row-gutter: 0.15em,
+      text(size: 11.5pt)[#who #h(0.3em) #text(fill: accent)[#what]],
+      text(size: 9.5pt, fill: muted)[#where])
+    v(0.3em)
+  }
+  #r([b. rolauffs et al.], [rethinking the scientific method in the age of AI],
+     [nature reviews bioengineering, january 2026 #h(0.5em)·#h(0.5em) the basis of the risk slides])
+  #r([l. tang et al. (google)], [wikiskill: agent experience compiled into persistent knowledge],
+     [arXiv:2608.27454, august 2026])
+  #r([anthropic], [previewing the model hardware standard], [anthropic.com/news/model-hardware-standard-research-preview, 27 august 2026])
+  #r([m. zechner], [what i learned building an opinionated and minimal coding agent], [mariozechner.at, november 2025 #h(0.5em)·#h(0.5em) the pi harness])
+  #r([fission-ai], [openspec: spec-driven development for coding agents], [github.com/Fission-AI/OpenSpec])
+  #r([google android], [android bench 2.0 · artificial analysis], [developer.android.com/bench #h(0.5em)·#h(0.5em) artificialanalysis.ai])
+  #r([t. pritlove, r. stockmann et al.], [freakshow fs315 "handtaschenwaldi"], [freakshow.fm, 25 november 2026, chapter "ai coding performance" (german)])
+  #v(0.1cm)
+  #note(size: 11pt)[all links, and everything else the slides mention: resources.md in the repo]
+]
+
 #slide(section: "colophon")[
   #v(0.2cm)
   #text(size: 17pt, fill: accent)[i did not write this talk either]
