@@ -8,7 +8,7 @@
   footer:  "e-conversion // tum",
   shell:   "philip@e-conversion:~$",
   date:    "2026-12-08",
-  repo:    "github.com/PicoCentauri/agents-at-the-bench",
+  repo:    "github.com/PicoCentauri/agent-workshop",
 
   // the 90-minute version: drops every slide wrapped in opt[...]
   short:   false,
