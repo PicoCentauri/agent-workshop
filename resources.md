@@ -53,6 +53,9 @@ this field moves monthly, so check again before you rely on any of it.
 
 ## figures
 
+- Leonardo da Vinci, *Vitruvian Man* (c. 1490), public domain, photograph via Wikimedia
+  Commons: https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg
+
 - Okabe & Ito, colour-universal design palette: https://jfly.uni-koeln.de/color/
 
 ## risks and good practice

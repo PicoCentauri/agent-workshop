@@ -120,32 +120,36 @@
 ]
 
 #slide(section: "01. head and body")[
-  #v(0.3cm)
+  #v(0.1cm)
   #grid(
-    columns: (1fr, 1fr),
-    gutter: 1.2cm,
+    columns: (1fr, 7.2cm, 1fr),
+    gutter: 0.6cm,
+    align: horizon,
     {
       text(size: 19pt, fill: accent)[the head]
       v(0.1em)
       text(size: 10pt, fill: muted)[the language model]
       v(0.6em)
-      b([predicts the next token], size: 12.5pt)
-      b([has read most of the internet], size: 12.5pt)
-      b([no hands, no memory of yesterday], size: 12.5pt)
+      b([predicts the next token], size: 12pt)
+      b([has read most of the internet], size: 12pt)
+      b([no hands, no memory of yesterday], size: 12pt)
     },
+    stack(spacing: 0.15cm,
+      image("img/vitruvian.png", width: 7.2cm),
+      align(center, text(size: 7pt, fill: dim)[leonardo da vinci, vitruvian man, c. 1490])),
     {
       text(size: 19pt, fill: accent)[the body]
       v(0.1em)
       text(size: 10pt, fill: muted)[the harness]
       v(0.6em)
-      b([files, shell, web, your tools], size: 12.5pt)
-      b([the loop: plan, act, look, repeat], size: 12.5pt)
-      b([permissions: what it may touch], size: 12.5pt)
+      b([files, shell, web, your tools], size: 12pt)
+      b([the loop: plan, act, look, repeat], size: 12pt)
+      b([permissions: what it may touch], size: 12pt)
     },
   )
-  #v(0.5cm)
+  #v(0.3cm)
   #rule()
-  #v(0.35cm)
+  #v(0.3cm)
   #note[same head, different body, different animal. most of today is about the body.]
 ]
 
@@ -261,7 +265,7 @@
   #align(center)[
     #text(size: 18pt, fill: accent)["more data beats clever algorithms,\ but better data beats more data."]
     #v(0.2cm)
-    #note[— peter norvig]
+    #note[— peter norvig, director of research and search quality at google]
   ]
   #v(0.6cm)
   #b([the same holds for context], sub: [200 pages of pdf in the chat: it reads all of it and weighs none of it], size: 14pt)
@@ -470,8 +474,8 @@
 
 #slide(section: "04. a conversation you know")[
   #set text(size: 14pt)
+  #v(0.2cm)
   #dialogue(
-    avatar-size: 1.3cm,
     ("student", [here is the figure!]),
     ("prof",    [nice. i can't read the labels, and red-green is not colourblind-safe.]),
     ("student", [fixed!]),
@@ -479,7 +483,7 @@
     ("student", [fixed!!]),
     ("prof",    [... why is this one in a different font from figure 2?]),
   )
-  #v(0.15cm)
+  #v(0.45cm)
   #note[every group has this conversation. every year. with every student.]
 ]
 

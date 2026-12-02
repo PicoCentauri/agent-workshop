@@ -144,52 +144,22 @@
   text(size: 14pt)[#body],
 )
 
-// two line-drawn heads in the same style: a student (mortarboard) and a prof
-// (glasses, tie). vectors, so they stay crisp and need no image licence.
-#let avatar(who, s, col) = {
-  let st = (paint: col, thickness: s * 0.05, cap: "round", join: "round")
-  let p(x, y) = (x * s, y * s)
-  box(width: s, height: s, clip: true)[
-    // shoulders, running off the bottom edge
-    #place(top + left, dx: 0.14 * s, dy: 0.66 * s,
-      rect(width: 0.72 * s, height: 0.5 * s, stroke: st,
-        radius: (top-left: 0.3 * s, top-right: 0.3 * s)))
-    // head
-    #place(top + left, dx: 0.33 * s, dy: 0.28 * s,
-      circle(radius: 0.17 * s, stroke: st, fill: bg))
-    #if who == "student" {
-      place(top + left, polygon(stroke: st, fill: bg,
-        p(0.5, 0.06), p(0.88, 0.17), p(0.5, 0.28), p(0.12, 0.17)))
-      place(top + left, line(start: p(0.82, 0.19), end: p(0.82, 0.38), stroke: st))
-    } else {
-      // glasses and a tie
-      place(top + left, dx: 0.385 * s, dy: 0.42 * s, circle(radius: 0.05 * s, stroke: st))
-      place(top + left, dx: 0.515 * s, dy: 0.42 * s, circle(radius: 0.05 * s, stroke: st))
-      place(top + left, line(start: p(0.485, 0.47), end: p(0.515, 0.47), stroke: st))
-      place(top + left, polygon(stroke: st, fill: bg,
-        p(0.5, 0.70), p(0.455, 0.79), p(0.5, 0.97), p(0.545, 0.79)))
-    }
-  ]
-}
-
-#let dialogue(..rows, avatar-size: 1.05cm, gap: 0.28cm) = {
+// a chat: student on the left, prof on the right, a small name above each bubble
+#let dialogue(..rows, gap: 0.2cm) = {
   set block(spacing: gap)
   for row in rows.pos() {
     let (who, said) = row
-    if who == "student" {
-      grid(
-        columns: (avatar-size + 0.2cm, auto, 1fr),
-        column-gutter: 0.3cm,
-        align: horizon,
-        avatar("student", avatar-size, fg), bubble(said, fg), [],
-      )
+    let mine = who != "prof"
+    let col = if mine { fg } else { accent }
+    let msg = stack(
+      spacing: 0.12cm,
+      align(if mine { left } else { right }, text(size: 9pt, fill: muted)[#who]),
+      bubble(said, col),
+    )
+    if mine {
+      grid(columns: (auto, 1fr), msg, [])
     } else {
-      grid(
-        columns: (1fr, auto, avatar-size + 0.2cm),
-        column-gutter: 0.3cm,
-        align: horizon,
-        [], bubble(said, accent), avatar("prof", avatar-size, accent),
-      )
+      grid(columns: (1fr, auto), [], msg)
     }
   }
 }
