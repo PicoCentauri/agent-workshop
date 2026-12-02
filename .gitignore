@@ -1,0 +1,13 @@
+# participant output
+exercises/**/figures/
+!exercises/01-plot-skill/reference/figures/
+exercises/**/__pycache__/
+skills/**/__pycache__/
+**/.venv/
+HANDOVER.md
+!exercises/02-handover/HANDOVER.template.md
+
+# typst
+*.typst-cache/
+
+.DS_Store

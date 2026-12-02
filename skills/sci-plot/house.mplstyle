@@ -1,0 +1,49 @@
+# house style for publication figures. one place to change your prof's opinions.
+# usage:  plt.style.use("path/to/house.mplstyle")
+
+# size: single journal column (3.35 in). double column: pass figsize=(7.0, ...)
+figure.figsize      : 3.35, 2.6
+figure.dpi          : 150
+savefig.dpi         : 300
+savefig.bbox        : tight
+savefig.pad_inches  : 0.02
+
+# one font, one size family
+font.family         : sans-serif
+font.sans-serif     : Arial, Helvetica, DejaVu Sans
+font.size           : 8
+axes.labelsize      : 8
+axes.titlesize      : 8
+xtick.labelsize     : 7
+ytick.labelsize     : 7
+legend.fontsize     : 7
+mathtext.fontset    : custom
+mathtext.rm         : Arial
+mathtext.it         : Arial:italic
+mathtext.bf         : Arial:bold
+
+# axes: no box-junk, ticks inside, on all four sides
+axes.linewidth      : 0.6
+axes.spines.top     : True
+axes.spines.right   : True
+xtick.direction     : in
+ytick.direction     : in
+xtick.top           : True
+ytick.right         : True
+xtick.major.size    : 3
+ytick.major.size    : 3
+xtick.minor.visible : True
+ytick.minor.visible : True
+xtick.minor.size    : 1.5
+ytick.minor.size    : 1.5
+axes.grid           : False
+
+# lines and markers
+lines.linewidth     : 1.0
+lines.markersize    : 3
+
+# okabe-ito: colourblind-safe, prints in greyscale distinguishably
+axes.prop_cycle     : cycler(color=["0072B2", "D55E00", "009E73", "CC79A7", "E69F00", "56B4E9", "F0E442", "000000"])
+
+legend.frameon      : False
+legend.handlelength : 1.5

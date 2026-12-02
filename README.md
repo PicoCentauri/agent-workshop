@@ -1,0 +1,66 @@
+# agents at the bench
+
+Material for a two-hour workshop on AI agents for experimental scientists, first
+given to an experimental group in the e-conversion cluster (TUM) in December 2026,
+written so it can be given again to other groups.
+
+It follows [agents in the lab](https://github.com/PicoCentauri/agentic-ai-workshop),
+a one-hour version for a theory group.
+
+| folder | what is in it |
+| --- | --- |
+| [`talk/`](talk/) | the slides: Typst source, `config.typ` for the audience, PDF |
+| [`exercises/`](exercises/) | three hands-on blocks: a plotting skill, a handover, a knowledge-base discussion |
+| [`skills/`](skills/) | skills I use and mention, ready to install |
+| [`templates/`](templates/) | a starter `CLAUDE.md` for a lab project, and my real ones |
+| [`resources.md`](resources.md) | every link and source the slides use |
+
+## The format
+
+Every block is a short talk that ends either on the flipchart or in your own agent.
+
+| # | block | min | ends with |
+| --- | --- | --- | --- |
+| 00 | who is in the room | 10 | sticky notes: what you use it for, where you are uncomfortable |
+| 01 | head and body: chat vs. agent, open models, curated context | 17 | a game: how many questions until it is wrong in your field? |
+| 02 | extending it: CLAUDE.md, skills, MCP servers, artifacts | 13 | |
+| 03 | agents at the instrument | 10 | flipchart: which instruments take commands? |
+| 04 | **your turn: a plotting skill** | 25 | [`exercises/01-plot-skill`](exercises/01-plot-skill) |
+| 05 | memory and handover | 20 | [`exercises/02-handover`](exercises/02-handover) |
+| 06 | the team knowledge base | 20 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base) |
+| 07 | where it goes wrong, one rule each | 5 | |
+
+For 90 minutes, set `short: true` in `talk/config.typ`: it drops the game, the
+artifact stretch and a few slides, and the speaker notes say which blocks to shorten.
+
+## What you need
+
+- the Claude desktop app or claude.ai, and ideally [Claude Code](https://claude.com/claude-code)
+- for exercise 01: Python with numpy and matplotlib (the agent can install them)
+- pairs are fine: one working agent per pair is enough
+
+## Giving it to another group
+
+1. Edit `talk/config.typ`: title, team, date, repo, which case studies to show.
+2. Swap the examples that do not fit the room (the CLAUDE.md levels, the
+   lab-notebook prompt, the exercise data) for ones from their field.
+3. `cd talk && typst compile slides.typ`
+
+Needs [Typst](https://typst.app/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/).
+
+## Disclosure
+
+Like last time, Claude wrote this repository: the agenda, the slides and their
+layout, the exercises, the synthetic data, the new skills, and this README.
+
+My contribution was a braindump, my last workshop, a colleague's deck, a podcast
+transcript, a keynote slide with two cartoon heads, and several rounds of "no,
+not like that". The `journal` and `wiki` skills are mine, from before.
+
+The talk argues that you should be able to check what an agent produced, so the
+sources, the prompts' results and the history are all here. Check them.
+
+## Licence
+
+Do what you like with the text, code and data. The meme in `talk/img/` is not
+mine to license.
