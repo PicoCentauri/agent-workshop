@@ -11,3 +11,6 @@ HANDOVER.md
 *.typst-cache/
 
 .DS_Store
+
+# the global gitignore excludes journal/ (per-project notebooks); this one is the skill
+!skills/journal/
