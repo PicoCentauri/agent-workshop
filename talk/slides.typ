@@ -146,7 +146,22 @@
   #v(0.35cm)
   #prompt([live: same question, same folder of raw files. once in the chat, once in claude code.], size: 12pt)
   #v(0.2cm)
-  #note[my default loop: the chat writes the markdown brief, the agent executes it.]
+  #note[my default loop: the chat writes the markdown brief, the agent executes it. next slide.]
+]
+
+#slide(section: "01. my setup, in one slide")[
+  #v(0.1cm)
+  #table-panel(
+    keyw: 9.5em, size: 12pt,
+    text(fill: accent)[phone], [the claude app. thinking out loud, planning, the brief. on the train, on a walk],
+    text(fill: accent)[desktop app], [reading papers, research, longer briefs, artifacts],
+    text(fill: accent)[claude code], [the work: in the repo, on the cluster, in the proposal folder],
+    text(fill: accent)[context], [CLAUDE.md, skills, the journal #text(fill: muted)[— blocks 02 and 05]],
+    text(fill: accent)[model], [the newest opus, effort on high. i change the prompt far more often than the model],
+  )
+  #v(0.45cm)
+  #b([the brief is a markdown file], sub: [so it survives the move from phone to laptop, and from chat to agent], size: 13pt)
+  #b([one unit of work per session, then /journal], sub: [the next session reads it first], size: 13pt)
 ]
 
 #slide(section: "01. what is already on your plan")[
@@ -156,7 +171,7 @@
     text(fill: accent)[chat], [questions, papers, turning a vague idea into a brief],
     text(fill: accent)[projects], [a chat with standing files and instructions. shareable in the team],
     text(fill: accent)[artifacts], [a page instead of an answer: a plot you can hover, a tracker],
-    text(fill: accent)[connectors], [mcp servers: literature, databases, the cluster's paper index],
+    text(fill: accent)[connectors], [mcp servers: your literature, your lab notebook, your databases],
     text(fill: accent)[skills], [recipes it loads when relevant. markdown, sometimes code],
     text(fill: accent)[claude science], [research connectors and skills, made for this plan #text(fill: muted)[(beta)]],
     text(fill: accent)[cowork], [the agent on your desktop, for files that are not code],
@@ -227,7 +242,9 @@
     text(fill: accent)[openrouter], [one account, hundreds of models. ask five heads the same question],
     text(fill: accent)[llmfit], [#raw("uvx llmfit") #h(0.3em) which models actually fit on this machine],
   )
-  #v(0.6cm)
+  #v(0.45cm)
+  #b([same model name, different model],
+    sub: [in our cluster assistant, the cheapest openrouter provider (fp4) silently dropped tool-call arguments. we now route by quantization], size: 13pt)
   #opt[
     #b([could the cluster host a head for all of us?],
       sub: [one model on our own hardware, behind whatever body you like. something to discuss, not a promise], size: 13pt)
@@ -346,7 +363,7 @@
     text(fill: accent)[/wiki], [reads our group pages on collab. writes only after i approve the diff],
     text(fill: accent)[/hpc], [slurm: submit, status, sync, fetch #text(size: 9.5pt, fill: muted)[— github.com/PicoCentauri/hpc-tools]],
     text(fill: accent)[zotero], [my library as context. it cites what i have actually read],
-    text(fill: accent)[e-conversion], [the cluster's papers, PIs, who works with whom. #text(fill: accent)[you have this one]],
+    text(fill: accent)[eLabFTW], [the lab notebook, through the cluster's mcp proxy. #text(fill: accent)[next slide]],
   )
   #v(0.4cm)
   #b([a #text(fill: accent)[skill] is a CLAUDE.md with a name and a trigger],
@@ -355,15 +372,19 @@
     sub: [your library, your database, one day your instrument], size: 13pt)
 ]
 
-#slide(section: "02. and the lab notebook?")[
-  #v(0.25cm)
-  #b([eLabFTW has a rest api], sub: [which is all an agent needs. it can read experiments, items, attachments], size: 14pt)
-  #b([no official mcp server, as far as i can see], sub: [third-party ones exist. read the code before you give one your api key], size: 14pt)
-  #v(0.35cm)
+#slide(section: "02. the lab notebook as a connector")[
+  #v(0.2cm)
+  #b([the cluster runs an mcp server for eLabFTW],
+    sub: [behind a registration page: paste your eLabFTW url and api key once, get a personal mcp url, valid 30 days], size: 13.5pt)
+  #b([three profiles: read-only, hybrid, full],
+    sub: [read-only browses and searches. hybrid adds publishing and metadata. start read-only], size: 13.5pt)
+  #b([add the url as a connector in claude, or use it inside atlas],
+    sub: [atlas also knows the cluster's papers and people. same setup for datatagger], size: 13.5pt)
+  #v(0.3cm)
   #prompt([> find last month's impedance runs on sample b7, plot them in our style,\
    #h(1.05em) attach the figure to the experiment, and tell me what you changed.], size: 12.5pt)
-  #v(0.3cm)
-  #note[what it could look like. the plot part you will build in block 04.]
+  #v(0.25cm)
+  #note[the plot part you will build in block 04.]
 ]
 
 #opt[
@@ -428,7 +449,7 @@
 #slide(section: "04. a conversation you know")[
   #set text(size: 14pt)
   #dialogue(
-    avatar: 1.3cm,
+    avatar-size: 1.3cm,
     ("student", [here is the figure!]),
     ("prof",    [nice. i can't read the labels, and red-green is not colourblind-safe.]),
     ("student", [fixed!]),
@@ -438,6 +459,20 @@
   )
   #v(0.15cm)
   #note[every group has this conversation. every year. with every student.]
+]
+
+#slide(section: "04. i have the same conversation with my agent")[
+  #v(0.15cm)
+  #excerpt(
+    [my prompts, october to december 2026], size: 11.5pt,
+    [#cmd[] in panel b the inset text for ΔE is too long for the panel; the box overlaps the frame.],
+    [#cmd[] please use align_labels in multi-panel figures.],
+    [#cmd[] in fig 1 the ylabel is too large for the figure. its text is higher than the panel.],
+    [#cmd[] why is the column blocked if there is a figure? not a good reading style.],
+  )
+  #v(0.45cm)
+  #b([every one of these is now a line in my CLAUDE.md], sub: [legends inside the panel in an empty region, labels once per shared axis, the reference in black, our model in one strong hue], size: 13pt)
+  #note[it never gets offended. it also never remembers, unless you write it down.]
 ]
 
 #slide(section: "04. a skill is that conversation, written down once")[
@@ -565,6 +600,16 @@
   #b([the rest is for their agent], sub: [it has the patience you do not. dead ends included], size: 13pt)
 ]
 
+#story(
+  "05. a handover that paid off",
+  [> the virial is off by a factor of 2 somewhere. if there is also a transpose error,\
+   #h(1.05em) only a triclinic box will show it.  #text(fill: muted)[— my handover, 18 sep]],
+  [next session: built exactly that test. 879 atoms, every classical term zeroed],
+  [the factor of 2: settled to 0.0008 % against the model's analytic stress],
+  [the transpose: real. tilted boxes lost their off-diagonal shift #text(fill: muted)[— forces off by up to 0.3 eV/Å]],
+  [orthogonal boxes never see it. #text(fill: muted)[that is why it survived this long]],
+)
+
 #slide(section: "05. the prompt that writes one")[
   #v(0.15cm)
   #excerpt(
@@ -610,7 +655,7 @@
     text(fill: accent)[a repo of markdown], [versioned, greppable, agents love it. humans need git],
     text(fill: accent)[an obsidian vault], [markdown with links and a nice ui. syncing is your problem],
     text(fill: accent)[collab / confluence], [where humans already look. #text(fill: accent)[what i do:] /wiki, after approval],
-    text(fill: accent)[eLabFTW], [right next to the data. structured, but an api away],
+    text(fill: accent)[eLabFTW], [right next to the data, structured. and now an mcp connector away],
     text(fill: accent)[team projects], [shared files and instructions in claude. only inside claude],
     text(fill: accent)[an agent-kept wiki], [the agent writes it from its own work. two slides on],
   )
@@ -678,6 +723,7 @@
 
 // ══ 07. where it goes wrong ═══════════════════════════════════════════
 
+#if cfg.cases.proposal { include "cases/proposal.typ" }
 #if cfg.cases.near_misses { include "cases/near_misses.typ" }
 
 #slide(section: "07. where it goes wrong, in a lab")[

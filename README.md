@@ -22,12 +22,12 @@ Every block is a short talk that ends either on the flipchart or in your own age
 | # | block | min | ends with |
 | --- | --- | --- | --- |
 | 00 | who is in the room | 10 | sticky notes: what you use it for, where you are uncomfortable |
-| 01 | head and body: chat vs. agent, open models, curated context | 17 | a game: how many questions until it is wrong in your field? |
-| 02 | extending it: CLAUDE.md, skills, MCP servers, artifacts | 13 | |
+| 01 | head and body: my setup, chat vs. agent, open models, curated context | 19 | a game: how many questions until it is wrong in your field? |
+| 02 | extending it: CLAUDE.md, skills, MCP servers, eLabFTW, artifacts | 12 | |
 | 03 | agents at the instrument | 10 | flipchart: which instruments take commands? |
 | 04 | **your turn: a plotting skill** | 25 | [`exercises/01-plot-skill`](exercises/01-plot-skill) |
 | 05 | memory and handover | 20 | [`exercises/02-handover`](exercises/02-handover) |
-| 06 | the team knowledge base | 20 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base) |
+| 06 | the team knowledge base | 19 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base) |
 | 07 | where it goes wrong, one rule each | 5 | |
 
 For 90 minutes, set `short: true` in `talk/config.typ`: it drops the game, the
@@ -54,8 +54,8 @@ Like last time, Claude wrote this repository: the agenda, the slides and their
 layout, the exercises, the synthetic data, the new skills, and this README.
 
 My contribution was a braindump, my last workshop, a colleague's deck, a podcast
-transcript, a keynote slide with two cartoon heads, and several rounds of "no,
-not like that". The `journal` and `wiki` skills are mine, from before.
+transcript, a keynote slide with two cartoon heads, my journals and prompts from
+the last three months, and several rounds of "no, not like that". The `journal` and `wiki` skills are mine, from before.
 
 The talk argues that you should be able to check what an agent produced, so the
 sources, the prompts' results and the history are all here. Check them.

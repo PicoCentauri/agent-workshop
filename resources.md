@@ -37,6 +37,11 @@ this field moves monthly, so check again before you rely on any of it.
   https://www.anthropic.com/news/model-hardware-standard-research-preview
   (waitlist: https://modelhardwarestandard.com)
 - eLabFTW documentation, including the REST API: https://doc.elabftw.net
+- elabrmcp, the eLabFTW MCP server the cluster runs behind a registration proxy
+  (bring your own API key, profiles read-only / hybrid / full):
+  https://github.com/MarvinLuepke/elabR/tree/main/mcp/elabrmcp
+- Atlas, the e-conversion research assistant (papers, PIs, eLabFTW, DataTagger), also
+  usable as an MCP connector in Claude: https://atlas.e-conversion.de
 
 ## knowledge bases
 

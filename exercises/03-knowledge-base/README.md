@@ -22,7 +22,7 @@ checks. Write it on the flipchart with a date to look at it again.
 | a git repo of markdown | versioned, greppable, agents read it natively | humans need git |
 | an Obsidian vault | markdown with links and a nice UI | syncing and permissions are your problem |
 | collab (Confluence) | where humans already look; the [`wiki`](../../skills/wiki) skill reads and writes it | XHTML storage format; pages must stay human-readable, so they are short |
-| eLabFTW | right next to the data, structured | an API away; no official MCP server (as of Dec 2026) |
+| eLabFTW | right next to the data, structured; the cluster runs an MCP server for it (register once, personal token) | written for lab records, not for prose |
 | Claude team projects | shared files and instructions inside Claude | only usable inside Claude |
 | an agent-kept wiki | written from the agent's own work, never forgets to update | needs review, or it fills up with noise |
 

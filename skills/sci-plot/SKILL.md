@@ -40,6 +40,22 @@ Files next to this one:
 - Same quantity, same axis range across panels that are compared.
 - Export both: `save(fig, "figures/name")` writes PDF (vector) and PNG (300 dpi).
 
+## Layout and colour (from my own CLAUDE.md)
+
+- **One script per figure.** Its docstring says what question the figure answers,
+  where every data set comes from, and the caveats a reader needs (temperature
+  mismatches, superseded runs, digitised data).
+- Take the width from the style and choose only the height. Be compact: when panels
+  share a quantity, show each axis label once. `fig.align_labels()` on multi-panel
+  figures.
+- Legends inside the panel, in a region with no data, `frameon=False`. Label methods
+  plainly ("experiment", "fit", "literature"), never with internal run names.
+- Inset text and annotation boxes must sit fully inside the frame. Never overlapping it.
+- Colours with a meaning: the reference (literature, a standard) is **black**; your
+  sample or model gets **one strong hue** (dark blue); a control gets **orange**;
+  other published data are **grey**. If a panel only shows agreement, one colour, no
+  legend.
+
 ## Data integrity (never silently)
 
 - No smoothing, baseline subtraction, normalisation, cropping or point removal

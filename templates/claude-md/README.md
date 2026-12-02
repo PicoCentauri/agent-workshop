@@ -1,6 +1,6 @@
 # claude-md
 
-The three context files the talk quotes, cleaned up for sharing.
+The three context files the talks quote, cleaned up for sharing. Updated December 2026.
 
 They are real files I use, with project-specific details (unpublished capabilities,
 collaborator names, internal paths) replaced by placeholders in `ANGLE_BRACKETS`.
@@ -8,7 +8,7 @@ The rules themselves are unchanged.
 
 | file | scope | loaded |
 | --- | --- | --- |
-| `CLAUDE.global.md` | how it talks to me | always, from `~/.claude/CLAUDE.md` |
+| `CLAUDE.global.md` | how it works with me, codes, comments, plots, tests | always (`~/.claude/CLAUDE.md`; mine sits in `~/repos/CLAUDE.md`) |
 | `CLAUDE.proposals.md` | how it writes in my field | in any proposal directory |
 | `CLAUDE.msca-part-b1.md` | one specific grant application | in that one directory |
 
@@ -25,8 +25,9 @@ that long and they are still wrong in places.
 
 Three things I would keep from the pattern:
 
-1. **The global file is mostly about tone and honesty.** Stop it narrating its own
-   effort. Make it distinguish what it verified from what it recalled.
+1. **The global file started with tone and honesty**: stop it narrating its own
+   effort, make it distinguish what it verified from what it recalled. Since then
+   it grew a section for every kind of work I repeat: figures, tests, comments.
 2. **The domain file is a list of review comments you got tired of receiving.**
    Mine is short sentences, active voice, no em-dashes, lead with the gap. Yours
    will be different.

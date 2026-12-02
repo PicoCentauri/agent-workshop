@@ -7,7 +7,7 @@
   team:    "data intelligence, e-conversion",
   footer:  "e-conversion // tum",
   shell:   "philip@e-conversion:~$",
-  date:    "2026-12-xx",            // TODO: set the workshop date
+  date:    "2026-12-08",
   repo:    "github.com/PicoCentauri/agents-at-the-bench",
 
   // the 90-minute version: drops every slide wrapped in opt[...]
@@ -16,6 +16,7 @@
   // case-study slides in cases/, switch off what does not fit the room
   cases: (
     sim_loop:    true,   // my simulation loop: the easy version of experiment control
-    near_misses: true,   // three things that nearly shipped
+    proposal:    true,   // two failures from my msca proposal, autumn 2026
+    near_misses: false,  // three things that nearly shipped (data pipelines); on for theory groups
   ),
 )
