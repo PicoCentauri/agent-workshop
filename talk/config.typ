@@ -9,8 +9,8 @@
   shell:   "philip@e-conversion:~$",
   date:    "2026-12-08",
   repo:    "github.com/PicoCentauri/agent-workshop",
-  mail:    "<your mail>",         // TODO: on the thanks slide
-  matrix:  "<@you:matrix.org>",   // TODO: on the thanks slide
+  mail:    "philip.loche@tum.de",
+  matrix:  "@go59git:tum.de",
 
   // the 90-minute version: drops every slide wrapped in opt[...]
   short:   false,
