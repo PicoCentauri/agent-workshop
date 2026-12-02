@@ -49,6 +49,12 @@ artifact stretch and a few slides, and the speaker notes say which blocks to sho
 
 Needs [Typst](https://typst.app/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/).
 
+## Questions, and your workflows
+
+Ask me anytime, during the workshop or after, or open an issue here. I am always
+interested in what people tried with their agents: what works, what did not, and
+workflows I should steal for the next version of this workshop.
+
 ## Disclosure
 
 Like last time, Claude wrote this repository: the agenda, the slides and their

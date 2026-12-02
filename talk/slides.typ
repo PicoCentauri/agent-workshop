@@ -807,9 +807,15 @@
 ]
 
 #page(footer: none)[
-  #v(3.6cm)
+  #v(2.4cm)
   #align(center)[
     #text(size: 24pt, fill: accent)[thanks.]
+    #v(0.7cm)
+    #text(size: 13.5pt)[questions later? a workflow that works for you? tell me.]
+    #v(0.25cm)
+    #note[i always want to hear what people tried, what worked, and what did not.]
+    #v(0.6cm)
+    #text(size: 11.5pt, fill: muted)[#cfg.mail #h(0.6em)\/\/#h(0.6em) matrix: #cfg.matrix #h(0.6em)\/\/#h(0.6em) #cfg.repo]
     #v(0.8cm)
     #text(size: 12pt, fill: muted, raw(cfg.shell + " _"))
   ]
