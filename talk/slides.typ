@@ -65,8 +65,7 @@
   #v(0.45cm)
   #rule()
   #v(0.3cm)
-  #note[about 45 minutes me, 75 minutes you. every block ends on the flipchart or in your own agent.\
-  #text(fill: accent)[disclaimer:] this is how i work, and how people i know work. not best practice: there is none yet.\
+  #note[this is how i work, and how people i know work. not best practice: there is none yet.\
   the field moves monthly, and so do my opinions. interrupt me.]
 ]
 
@@ -90,7 +89,6 @@
   b([where are you uncomfortable?], sub: [what you would not let it touch, or would not tell it], size: 14pt),
   b([what do you want to learn today?], size: 14pt),
   b([what did you discover recently?], sub: [a trick, a failure, a surprise], size: 14pt),
-  ends: [four columns on the flipchart. we come back to them at the end.],
 )
 
 // ══ 01. agents ══════════════════════════════════════════════════════
