@@ -66,7 +66,7 @@
   #rule()
   #v(0.3cm)
   #note[about 45 minutes me, 75 minutes you. every block ends on the flipchart or in your own agent.\
-  this is how i work, and how people i know work. not best practice: there is none yet.\
+  #text(fill: accent)[disclaimer:] this is how i work, and how people i know work. not best practice: there is none yet.\
   the field moves monthly, and so do my opinions. interrupt me.]
 ]
 
