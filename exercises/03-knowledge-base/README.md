@@ -61,8 +61,8 @@ Let most one-off analysis die, but in git, not on a desktop.
 
 | where | for |
 | --- | --- |
-| [gitlab.lrz.de](https://gitlab.lrz.de) | TUM's GitLab: internal and private work, TUM login |
-| [github.com](https://github.com) | public code and its community, e.g. [proespm-py3](https://github.com/matkrin/proespm-py3) |
+| [gitlab.lrz.de](https://gitlab.lrz.de) | TUM's GitLab: confidential work, TUM login |
+| [github.com](https://github.com) | code that should be visible outside the lab and can get contributors from other labs, e.g. [proespm-py3](https://github.com/matkrin/proespm-py3) |
 
 Git in one line: a commit is a save point, a diff shows what changed, and for your
 agent git is the undo button. Commit before you let it loose. More:

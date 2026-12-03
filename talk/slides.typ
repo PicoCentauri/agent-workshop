@@ -675,16 +675,16 @@
     block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%)[
       #grid(columns: (1.4cm, 1fr), column-gutter: 0.4cm, align: horizon,
         image("img/gitlab.svg", width: 1.2cm),
-        [#text(size: 15pt, fill: accent)[gitlab.lrz.de] \ #text(size: 10.5pt, fill: muted)[tum's gitlab. internal and private, your tum login]])
+        [#text(size: 15pt, fill: accent)[gitlab.lrz.de] \ #text(size: 10.5pt, fill: muted)[where i keep confidential work. tum login]])
     ],
     block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%)[
       #grid(columns: (1.4cm, 1fr), column-gutter: 0.4cm, align: horizon,
         image("img/github.svg", width: 1.2cm),
-        [#text(size: 15pt, fill: accent)[github.com] \ #text(size: 10.5pt, fill: muted)[public code and its community. proespm lives here]])
+        [#text(size: 15pt, fill: accent)[github.com] \ #text(size: 10.5pt, fill: muted)[code that should be seen outside the lab, and get contributors from other labs. proespm lives here]])
     ],
   )
   #v(0.45cm)
-  #b([two backends for the same git], sub: [they store the history online and add what a team needs around it. the choice is who should see it], size: 13.5pt)
+  #b([two backends for the same git], sub: [they store the history online and add what a team needs around it. i choose by who should see it: confidential goes to the lrz, visible goes to github], size: 13.5pt)
   #b([issues, pull requests, review], sub: [the discussion lives next to the code. a good first pr: a typo in the docs, fixed in the web editor], size: 13.5pt)
   #b([ask well, people and agents alike], sub: [what you expected, what happened instead, a minimal example. be kind to whoever helps], size: 13.5pt)
   #v(0.2cm)
