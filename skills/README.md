@@ -18,6 +18,16 @@ Linked, not copied:
 | `hpc`, `gpu-node`: SLURM submit / status / sync / fetch, interactive GPU nodes | [github.com/PicoCentauri/hpc-tools](https://github.com/PicoCentauri/hpc-tools) |
 | `zotero`: your Zotero library as searchable context | [github.com/54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) (MCP server) |
 
+## For your group
+
+These are my personal skills, copied here for the workshop. For a group, keep the
+skills everyone's agents use in **one repository** on GitHub or GitLab, installable
+as a Claude Code plugin marketplace. A starter is in
+[`templates/group-skills`](../templates/group-skills).
+
+Not everything is a skill: if people should learn it, it is a tutorial on the wiki,
+and a skill can link to it.
+
 ## Installing
 
 **Claude Code:** copy (or symlink) the folder to `~/.claude/skills/<name>/` for all

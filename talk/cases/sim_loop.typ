@@ -3,7 +3,7 @@
 // the easy version of "agents controlling experiments": a compute cluster has a CLI.
 
 #story(
-  "03. my instrument is a compute cluster",
+  "06. my instrument is a compute cluster",
   [> build and run the Cs#sub[2]SO#sub[4] concentration series with my MLIP on\
    #h(0.7em) alex, watch the runs, resubmit what dies, pull the trajectories.],
   [monitored the runs for days, resubmitting until the observables converged],

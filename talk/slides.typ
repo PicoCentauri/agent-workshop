@@ -33,8 +33,6 @@
   #text(size: 11pt, fill: muted)[#cfg.speaker #h(0.6em)\/\/#h(0.6em) #cfg.team #h(0.6em)\/\/#h(0.6em) #cfg.date]
 ]
 
-// ── the meme, full bleed ──────────────────────────────────────────────
-
 #page(footer: none, margin: 0pt)[
   #block(width: 100%, height: 100%, clip: true)[
     #place(top + left, image("img/shoulder-meme-wide.jpg", width: 100%, height: 100%, fit: "cover"))
@@ -49,8 +47,6 @@
   ]
 ]
 
-// ── outline + the deal ────────────────────────────────────────────────
-
 #slide[
   #head[outline]
   #v(0.15cm)
@@ -58,12 +54,12 @@
   #grid(
     columns: (2.4em, 1fr),
     row-gutter: 0.78em,
-    text(fill: accent)[01.], [head and body: what an agent is],
-    text(fill: accent)[02.], [extending it: context, skills, servers, artifacts],
-    text(fill: accent)[03.], [agents at the instrument],
-    text(fill: accent)[04.], [your turn: a plotting skill],
+    text(fill: accent)[01.], [agents: chat or agent, head and body, my setup],
+    text(fill: accent)[02.], [extending it: CLAUDE.md, skills, connectors],
+    text(fill: accent)[03.], [your turn: a plotting skill],
+    text(fill: accent)[04.], [where does what live: wiki, git, skills #text(fill: muted)[— your question]],
     text(fill: accent)[05.], [memory and handover],
-    text(fill: accent)[06.], [the team knowledge base #text(fill: muted)[— your question]],
+    text(fill: accent)[06.], [agents at the instrument],
     text(fill: accent)[07.], [where it goes wrong],
   )
   #v(0.45cm)
@@ -74,7 +70,18 @@
   the field moves monthly, and so do my opinions. interrupt me.]
 ]
 
-// ── intro round ───────────────────────────────────────────────────────
+#slide(section: "the one idea of today")[
+  #v(0.9cm)
+  #align(center)[
+    #big[context is king]
+    #v(0.5cm)
+    #text(size: 14pt, fill: muted)[the model is the same for all of us.\ what differs is what it knows when it starts.]
+  ]
+  #v(0.8cm)
+  #b([true for your agent], sub: [blocks 01--03: what it can touch, CLAUDE.md, skills, connectors], size: 13pt)
+  #b([true for the next student], sub: [block 04: where the group's knowledge lives], size: 13pt)
+  #b([true for you, in six months], sub: [block 05: the journal and the handover], size: 13pt)
+]
 
 #task(
   "00. who is in the room — 10 minutes",
@@ -86,8 +93,7 @@
   ends: [four columns on the flipchart. we come back to them at the end.],
 )
 
-
-// ══ 01. head and body ═════════════════════════════════════════════════
+// ══ 01. agents ══════════════════════════════════════════════════════
 
 #slide(section: "01. chat or agent")[
   #v(0.3cm)
@@ -241,6 +247,26 @@
   deepseek row as read on air. the leaderboard moves: developer.android.com/bench]
 ]
 
+#slide(section: "01. ask a second head")[
+  #v(0.1cm)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 0.9cm,
+    align: horizon,
+    {
+      image("img/jdd.jpg", width: 100%)
+      v(0.1cm)
+      text(size: 7pt, fill: dim)[\@LukeberryPi on x, aug 2026]
+    },
+    {
+      b([a joke, and a real technique], sub: [a second model reviews the first one's work. it has other blind spots], size: 13pt)
+      b([openrouter makes it cheap], sub: [one account, the same question to five heads], size: 13pt)
+      b([same for people], sub: [a second pair of eyes on the analysis is the oldest trick we have], size: 13pt)
+    },
+  )
+]
+
+#opt[
 #slide(section: "01. where to compare")[
   #v(0.3cm)
   #table-panel(
@@ -258,6 +284,7 @@
   ]
   #v(0.2cm)
   #note[benchmarks tell half the story. the other half is your own task: try it on that.]
+]
 ]
 
 #slide(section: "01. curated beats more")[
@@ -310,8 +337,7 @@
   )
 ]
 
-
-// ══ 02. extending your agent ══════════════════════════════════════════
+// ══ 02. extending your agent ═════════════════════════════════════════
 
 #slide(section: "02. four ways to extend it")[
   #v(0.3cm)
@@ -426,53 +452,9 @@
   ]
 ]
 
+// ══ 03. your turn: a plotting skill ═══════════════════════════════════
 
-// ══ 03. agents at the instrument ══════════════════════════════════════
-
-#if cfg.cases.sim_loop { include "cases/sim_loop.typ" }
-
-#slide(section: "03. a ladder for the lab")[
-  #v(0.35cm)
-  #b([#text(fill: accent)[1] #h(0.3em) it reads],
-    sub: [instrument exports, logs, the eLabFTW entry. any agent, today], size: 15pt)
-  #b([#text(fill: accent)[2] #h(0.3em) it writes, you run],
-    sub: [the measurement script, the sequence file, the sweep. you press start], size: 15pt)
-  #b([#text(fill: accent)[3] #h(0.3em) it runs],
-    sub: [closed loop: measure, look, choose the next point. needs an instrument that takes commands], size: 15pt)
-  #v(0.5cm)
-  #rule()
-  #v(0.35cm)
-  #note[most of you can do step 1 tomorrow. step 2 needs a programmable interface.\
-  step 3 needs a lot of trust, and someone in the room.]
-]
-
-#slide(section: "03. the model hardware standard")[
-  #v(0.2cm)
-  #b([anthropic, research preview, 27 aug 2026],
-    sub: [started with hhmi janelia. "a shared specification for AI agents to safely operate physical devices"], size: 13.5pt)
-  #b([a device describes itself, a common driver talks to it],
-    sub: [read/write primitives: get temperature, set temperature. via mcp, a cli, or an api], size: 13.5pt)
-  #b([one janelia rig: seven vendor programs, now one interface],
-    sub: [cmu ran dose-response experiments about three times faster], size: 13.5pt)
-  #b([waitlist only. open source is planned],
-    sub: [safety limits live in the device file. expert oversight is still the rule], size: 13.5pt)
-  #v(0.3cm)
-  #note[a direction, not something you install on monday. it is mcp, for hardware.]
-]
-
-#task(
-  "03. your instruments — a discussion, 7 minutes",
-  [> which of your instruments takes commands from a computer?],
-  b([where could an agent run the next variation for you?], sub: [a temperature series, a potential sweep, an overnight repeat], size: 14pt),
-  b([where should it only watch?], sub: [monitoring, logging into eLabFTW, flagging drift], size: 14pt),
-  b([where must it never touch?], size: 14pt),
-  ends: [open discussion. i take notes, we come back to them in block 06.],
-)
-
-
-// ══ 04. your turn: a plotting skill ═══════════════════════════════════
-
-#slide(section: "04. a conversation you know")[
+#slide(section: "03. a conversation you know")[
   #set text(size: 14pt)
   #v(0.2cm)
   #dialogue(
@@ -487,7 +469,7 @@
   #note[every group has this conversation. every year. with every student.]
 ]
 
-#slide(section: "04. i have the same conversation with my agent")[
+#slide(section: "03. i have the same conversation with my agent")[
   #v(0.15cm)
   #excerpt(
     [my prompts, october to december 2026], size: 11.5pt,
@@ -501,7 +483,7 @@
   #note[it never gets offended. it also never remembers, unless you write it down.]
 ]
 
-#slide(section: "04. a skill is that conversation, written down once")[
+#slide(section: "03. a skill is that conversation, written down once")[
   #v(0.2cm)
   #grid(
     columns: (1fr, 1.1fr),
@@ -527,11 +509,11 @@
   #b([the description is the trigger], sub: [it decides when the skill loads. write it like a search query], size: 13pt)
   #b([the body is your prof], sub: [every correction you made today becomes one line], size: 13pt)
   #v(0.1cm)
-  #note(size: 11pt)[more skills to read and steal: skills/ in this repo · github.com/anthropics/skills ·\ the skills list in your claude settings]
+  #note(size: 11pt)[where should your skill live when it works? block 04. more skills to read and steal: skills/ in this repo · github.com/anthropics/skills ·\ the skills list in your claude settings]
 ]
 
 #task(
-  "04. your turn — 25 minutes",
+  "03. your turn — 25 minutes",
   [> make one good figure from a raw file.\
    #h(1.05em) then teach your agent to make it again.],
   b([pick a file], sub: [exercises/01-plot-skill/data: a cyclic voltammogram, an xrd pattern, an impedance spectrum. or your own], size: 13pt),
@@ -543,7 +525,7 @@
 
 #opt[
   #task(
-    "04. stretch — if you are fast",
+    "03. stretch — if you are fast",
     [> turn your figure into an artifact: hover for values, zoom,\
      #h(1.05em) a slider for the scan rate.],
     b([share the link with your partner], size: 14pt),
@@ -551,18 +533,184 @@
   )
 ]
 
+// ══ 04. where does what live ══════════════════════════════════════════
+
+#slide(section: "04. the question you asked me")[
+  #v(0.9cm)
+  #align(center)[
+    #big[how do we share what our agents know?]
+  ]
+  #v(0.8cm)
+  #b([my own agents], sub: [roughly solved: CLAUDE.md, skills, the journal], size: 14pt)
+  #b([one colleague], sub: [a handover file], size: 14pt)
+  #b([a whole group], sub: [open. this block: what i have seen, and what i do], size: 14pt)
+]
+
+#slide(section: "04. context is king, for humans too")[
+  #v(0.5cm)
+  #prompt([> "i found a new way to measure heights in the stm!"], size: 15pt)
+  #v(0.5cm)
+  #b([the fifth student in a while to tell their pi this], sub: [the method is well established in the group. it is in no paper, so nobody finds it], size: 14pt)
+  #b([the student was not wrong. they just started from zero], sub: [exactly like an agent without a CLAUDE.md], size: 14pt)
+  #v(0.4cm)
+  #note[i have to know where the knowledge is, and how to save it. for code, analysis and measurements.]
+]
+
+#slide(section: "04. there is not one thing called documentation")[
+  #note[often in science: one giant notebook full of equations is the whole documentation. there are four kinds.]
+  #v(0.25cm)
+  #let cell(title, purpose, analogy, lab) = block(
+    fill: panel, inset: (x: 12pt, y: 10pt), radius: 2pt, width: 100%, height: 3.35cm,
+  )[
+    #text(size: 14pt, fill: accent)[#title] #h(0.4em) #text(size: 10pt, fill: muted)[#purpose]
+    #v(0.15em)
+    #text(size: 10.5pt, fill: muted)[#analogy]
+    #v(0.2em)
+    #text(size: 11.5pt)[#lab]
+  ]
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 0.35cm,
+    cell([tutorials], [learning], ["teaching a child to cook"], [your first cv measurement. your first job on the cluster]),
+    cell([how-to guides], [a task], ["a recipe"], [calibrate the reference electrode. fit an impedance spectrum]),
+    cell([explanation], [understanding], ["an essay on the history of cooking"], [why we polish the electrode this way. why this model]),
+    cell([reference], [information], ["an encyclopaedia entry on an ingredient"], [the paper, the manual, the sample record, the api docs]),
+  )
+  #v(0.15cm)
+  #note(size: 9.5pt)[after the divio documentation system by daniele procida, now diátaxis (diataxis.fr)]
+]
+
+#slide(section: "04. where each kind lives")[
+  #v(0.05cm)
+  #block(fill: panel, inset: (x: 13pt, y: 11pt), radius: 2pt, width: 100%)[
+    #set text(size: 11.5pt)
+    #grid(
+      columns: (8.5em, 1fr, 1fr),
+      row-gutter: 0.65em, column-gutter: 0.8em,
+      text(fill: muted)[kind], text(fill: muted)[for people], text(fill: muted)[for the agent],
+      text(fill: accent)[reference], [papers in zotero, manuals, eLabFTW records], [connectors, the facts in CLAUDE.md],
+      text(fill: accent)[tutorial], [the wiki: onboarding pages], text(fill: muted)[agents need no onboarding. students do],
+      text(fill: accent)[how-to], [the wiki, the repo's readme], [skills: a how-to written for the agent],
+      text(fill: accent)[explanation], [the wiki, the thesis, decision records], [the handover, the "why" in CLAUDE.md],
+    )
+  ]
+  #v(0.35cm)
+  #b([not documentation: the journal], sub: [a raw log, for you and your agent. keep it out of the shared wiki], size: 13pt)
+  #b([not in git: raw data], sub: [eLabFTW or institutional storage; nomad or zenodo when you publish], size: 13pt)
+  #note[page length follows the kind, not the reader. a tutorial stays short; a reference can be as long as it needs.]
+]
+
+#slide(section: "04. not everything is a skill")[
+  #v(0.3cm)
+  #b([people should learn it #text(fill: muted)[→] a tutorial on the wiki], sub: [the stm heights. a skill would teach the agent and leave the sixth student in the dark], size: 14pt)
+  #b([the agent should repeat it #text(fill: muted)[→] a skill], sub: [your plotting style. the export you clean the same way every week], size: 14pt)
+  #b([it is a fact #text(fill: muted)[→] reference], sub: [eLabFTW, the paper, a line in CLAUDE.md], size: 14pt)
+  #b([it is a decision #text(fill: muted)[→] explanation], sub: [a decision record, the handover], size: 14pt)
+  #v(0.3cm)
+  #note[often it is both: the tutorial for people, and a skill that links to it.]
+]
+
+#slide(section: "04. wikis rot")[
+  #v(0.2cm)
+  #b([the old problem: nobody updates the wiki], sub: [the page is from 2019. the setup changed twice since], size: 14pt)
+  #b([agents make updating cheap, not automatic], sub: [someone still has to say: read the page, compare it with what we did, propose a change], size: 14pt)
+  #b([so make it part of finishing], sub: [/journal for me, /wiki for the group. i approve every diff before it goes out], size: 14pt)
+  #v(0.3cm)
+  #prompt([> read our wiki page on regenerating the glovebox, compare it with what we did\
+   #h(1.05em) today, and show me the diff you would make.], size: 12.5pt)
+  #v(0.25cm)
+  #note[the human effort shrinks to one prompt and one review. it does not go away.]
+]
+
+#opt[
+#slide(section: "04. what an agent-written wiki looks like")[
+  #v(0.15cm)
+  #block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%)[
+    #set text(size: 11.5pt)
+    #grid(
+      columns: (11em, 1fr),
+      row-gutter: 0.55em,
+      text(fill: accent)[raw/], text(fill: muted)[execution traces. never edited],
+      text(fill: accent)[wiki/index.md], [one line per page: problem · root cause · fix],
+      text(fill: accent)[wiki/patterns/], [one short page per failure or strategy],
+      text(fill: accent)[skills/], [the recipes, each linked to the patterns behind it],
+    )
+  ]
+  #v(0.4cm)
+  #b([wikiskill, google, arxiv 2608.27454, aug 2026],
+    sub: [an agent compiles its own runs into this. the skills get rolled back when they fail, the wiki never], size: 13pt)
+  #b([it is one agent learning from itself, not a team wiki],
+    sub: [but the shape is worth stealing: short pages, a one-line index], size: 13pt)
+]
+]
+
+#slide(section: "04. code has a life cycle")[
+  #v(0.1cm)
+  #align(center)[
+    #text(size: 15pt)[personal repo #text(fill: accent)[→] group repo #text(fill: accent)[→] public]
+    #h(1.2em) #text(size: 12pt, fill: muted)[(or deleted, which is fine)]
+  ]
+  #v(0.35cm)
+  #b([move it up when], sub: [a second person uses it · you copy it into a second project · it made a figure in a paper], size: 13pt)
+  #b([let most one-off analysis die], sub: [but let it die in git, not on a desktop], size: 13pt)
+  #b([your dashboard: proespm-py3], sub: [the group depends on it, it lives under one person's github account. lines are blurry, and that is normal], size: 13pt)
+  #b([agents make code cheap to write, so it sprawls], sub: [they also make promoting it cheap: "turn this notebook into a package with tests"], size: 13pt)
+  #v(0.15cm)
+  #note(size: 11.5pt)["we have important code pieces of how to do something that are not even inside a repository." — me, 2022]
+]
+
+#slide(section: "04. github or gitlab")[
+  #v(0.3cm)
+  #table-panel(
+    keyw: 9.5em, size: 12.5pt,
+    text(fill: accent)[gitlab.lrz.de], [tum's gitlab. internal and private work, your tum login],
+    text(fill: accent)[github.com], [public code and its community. most software you use lives there, proespm too],
+  )
+  #v(0.45cm)
+  #b([same git underneath], sub: [the choice is about who should see it, not about the tool], size: 13.5pt)
+  #b([you need a github account anyway], sub: [issues and discussions of nearly every package you use live there], size: 13.5pt)
+]
+
+#slide(section: "04. git, the essence")[
+  #v(0.15cm)
+  #b([repo, commit, diff], sub: [a folder with a history. a commit is a save point. a diff shows exactly what changed], size: 13.5pt)
+  #b([git is the undo button for your agent], sub: [commit before you let it loose. git diff shows what it really did. one command takes it back], size: 13.5pt)
+  #b([issue, pull request, review], sub: [how strangers fix each other's code. a good first pr: a typo in the docs, in the web editor], size: 13.5pt)
+  #b([ask well, people and agents alike], sub: [what you expected, what happened instead, and a minimal example. be kind to whoever helps], size: 13.5pt)
+  #v(0.3cm)
+  #note[no git course today: github.com/git-guides. and your agent knows git better than most of us.]
+]
+
+#slide(section: "04. a home for the group's skills")[
+  #v(0.25cm)
+  #b([one repo with the skills your group's agents use], sub: [on github or gitlab. everyone installs it once: #raw("/plugin marketplace add <group>/<repo>")], size: 13.5pt)
+  #b([a tool and its skill belong together], sub: [my hpc-tools: the script and the skill that drives it, in one repo, versioned together], size: 13.5pt)
+  #b([review a skill like code], sub: [it runs with your permissions, on your data], size: 13.5pt)
+  #v(0.3cm)
+  #note[a starter is in the workshop repo: templates/group-skills. copy it, rename it, push it.]
+]
+
+#task(
+  "04. where does your stuff live — 10 minutes",
+  [> one sticky note per thing you own:\
+   #h(1.05em) a script, a protocol, a calibration file, a trick.],
+  b([put it where it lives now], sub: [the 2×2 on the flipchart, or next to it: "my head", "my desktop", "a usb stick"], size: 14pt),
+  b([then move it to where it should live], sub: [tutorial, how-to, reference, explanation. personal, group, public], size: 14pt),
+  b([pick one to fix this month], size: 14pt),
+  ends: [the photo plus one agent pass becomes a draft "where things live" page for your wiki.],
+)
 
 // ══ 05. memory and handover ═══════════════════════════════════════════
 
-#slide(section: "05. memory and handover")[
+#slide(section: "05. context is king, for you")[
   #v(1.1cm)
   #align(center)[
-    #big[context is king]
+    #big[and for you, in six months]
     #v(0.5cm)
-    #text(size: 14pt, fill: muted)[the model is the same for all of us.\ what differs is what it knows when it starts.]
+    #text(size: 14pt, fill: muted)[after the holidays you start from zero too.\ like the agent, every session. like the next student.]
   ]
   #v(1.0cm)
-  #note[and it starts from zero every single session.]
+  #note[so the same habit, one more time: write it down where the next reader looks.]
 ]
 
 #slide(section: "05. before, during, after")[
@@ -608,7 +756,7 @@
   )
   #v(0.4cm)
   #b([#text(fill: accent)[/journal] at the end of every session], sub: [a dated file per project. the next session reads it first], size: 13pt)
-  #b([it is for you and your agent, not for the team], sub: [raw journals are too noisy to share. more on that in 06], size: 13pt)
+  #b([it is for you and your agent, not for the team], sub: [raw journals are too noisy to share. see block 04], size: 13pt)
   #note(size: 9.5pt)[illustrative entry. the skill is in the repo under skills/journal.]
 ]
 
@@ -662,96 +810,51 @@
   ends: [what was missing is your next CLAUDE.md line.],
 )
 
+// ══ 06. agents at the instrument ══════════════════════════════════════
 
-// ══ 06. the team knowledge base ═══════════════════════════════════════
+#if cfg.cases.sim_loop { include "cases/sim_loop.typ" }
 
-#slide(section: "06. the question you asked me")[
-  #v(0.9cm)
-  #align(center)[
-    #big[how do we share what our agents know?]
-  ]
-  #v(0.8cm)
-  #b([my own agents], sub: [roughly solved: CLAUDE.md, skills, the journal], size: 14pt)
-  #b([one colleague], sub: [a handover file], size: 14pt)
-  #b([a whole group], sub: [open. i do not have the answer. here is what i have seen, and what i do], size: 14pt)
-]
-
-#slide(section: "06. where team knowledge could live")[
-  #v(0.1cm)
-  #table-panel(
-    keyw: 13em, size: 11.5pt,
-    text(fill: accent)[a repo of markdown], [versioned, greppable, agents love it. humans need git],
-    text(fill: accent)[an obsidian vault], [markdown with links and a nice ui. syncing is your problem],
-    text(fill: accent)[collab / confluence], [where humans already look. #text(fill: accent)[what i do:] /wiki, after approval],
-    text(fill: accent)[eLabFTW], [right next to the data, structured. and now an mcp connector away],
-    text(fill: accent)[team projects], [shared files and instructions in claude. only inside claude],
-    text(fill: accent)[an agent-kept wiki], [the agent writes it from its own work. two slides on],
-  )
-  #v(0.4cm)
-  #note[they are not exclusive. the real question is which one is the source of truth.]
-]
-
-#slide(section: "06. the tension")[
+#slide(section: "06. a ladder for the lab")[
   #v(0.25cm)
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 1.0cm,
-    {
-      text(size: 16pt, fill: accent)[a page for humans]
-      v(0.5em)
-      b([short and curated], size: 12.5pt)
-      b([readable on a phone], size: 12.5pt)
-      b([skips the obvious], size: 12.5pt)
-    },
-    {
-      text(size: 16pt, fill: accent)[a page for agents]
-      v(0.5em)
-      b([long and exhaustive], size: 12.5pt)
-      b([every path, flag and edge case], size: 12.5pt)
-      b([nothing is obvious], size: 12.5pt)
-    },
-  )
-  #v(0.3cm)
-  #rule()
-  #v(0.3cm)
-  #b([two layers per page], sub: [a human summary on top, the agent appendix below or linked], size: 13pt)
-  #b([one index.md], sub: [one line per page, so an agent can decide what to open], size: 13pt)
-  #b([keep raw agent journals out], sub: [a shared space full of session logs is a shared space nobody reads], size: 13pt)
+  #b([#text(fill: accent)[1] #h(0.3em) it reads],
+    sub: [instrument exports, logs, the eLabFTW entry. any agent, today], size: 14pt)
+  #b([#text(fill: accent)[2] #h(0.3em) it writes, you run],
+    sub: [the measurement script, the sequence file, the sweep. you press start], size: 14pt)
+  #b([#text(fill: accent)[3] #h(0.3em) it runs],
+    sub: [closed loop: measure, look, choose the next point. needs an instrument that takes commands], size: 14pt)
+  #b([where it is going: the model hardware standard],
+    sub: [anthropic, research preview, aug 2026, with hhmi janelia. mcp for devices: "get temperature", "set temperature". waitlist only], size: 14pt)
 ]
 
-#slide(section: "06. what an agent-written wiki looks like")[
-  #v(0.15cm)
-  #block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%)[
-    #set text(size: 11.5pt)
-    #grid(
-      columns: (11em, 1fr),
-      row-gutter: 0.55em,
-      text(fill: accent)[raw/], text(fill: muted)[execution traces. never edited],
-      text(fill: accent)[wiki/index.md], [one line per page: problem · root cause · fix],
-      text(fill: accent)[wiki/patterns/], [one short page per failure or strategy],
-      text(fill: accent)[skills/], [the recipes, each linked to the patterns behind it],
-    )
-  ]
-  #v(0.4cm)
-  #b([wikiskill, google, arxiv 2608.27454, aug 2026],
-    sub: [an agent compiles its own runs into this. the skills get rolled back when they fail, the wiki never], size: 13pt)
-  #b([it is one agent learning from itself, not a team wiki],
-    sub: [but the shape is worth stealing: short pages, a one-line index], size: 13pt)
+#opt[
+#slide(section: "06. the model hardware standard")[
+  #v(0.2cm)
+  #b([anthropic, research preview, 27 aug 2026],
+    sub: [started with hhmi janelia. "a shared specification for AI agents to safely operate physical devices"], size: 13.5pt)
+  #b([a device describes itself, a common driver talks to it],
+    sub: [read/write primitives: get temperature, set temperature. via mcp, a cli, or an api], size: 13.5pt)
+  #b([one janelia rig: seven vendor programs, now one interface],
+    sub: [cmu ran dose-response experiments about three times faster], size: 13.5pt)
+  #b([waitlist only. open source is planned],
+    sub: [safety limits live in the device file. expert oversight is still the rule], size: 13.5pt)
+  #v(0.3cm)
+  #note[a direction, not something you install on monday. it is mcp, for hardware.]
+]
 ]
 
 #task(
-  "06. your knowledge base — 15 minutes",
-  [> what does this group know that is written down nowhere?],
-  b([what got lost the last time someone left?], size: 14pt),
-  b([where does it live today?], sub: [heads, slack, eLabFTW, a usb stick, a folder on someone's desktop], size: 14pt),
-  b([who curates it?], sub: [if the answer is nobody, the answer is the agent, and someone reviews], size: 14pt),
-  ends: [pick one experiment to run for a month: one place, one format, one person who checks.],
+  "06. your instruments — a discussion, 5 minutes",
+  [> which of your instruments takes commands from a computer?],
+  b([where could an agent run the next variation for you?], sub: [a temperature series, a potential sweep, an overnight repeat], size: 14pt),
+  b([where should it only watch?], sub: [monitoring, logging into eLabFTW, flagging drift], size: 14pt),
+  b([where must it never touch?], size: 14pt),
+  ends: [open discussion. i take notes, they go on the wiki page from block 04.],
 )
 
-
-// ══ 07. where it goes wrong ═══════════════════════════════════════════
+// ══ 07. close ═════════════════════════════════════════════════════════
 
 #if cfg.cases.proposal { include "cases/proposal.typ" }
+
 #if cfg.cases.near_misses { include "cases/near_misses.typ" }
 
 #slide(section: "07. where it goes wrong, in a lab")[

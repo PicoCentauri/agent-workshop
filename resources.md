@@ -21,10 +21,26 @@ this field moves monthly, so check again before you rely on any of it.
 
 - Artificial Analysis, leaderboards, open vs. closed, cost: https://artificialanalysis.ai
 - OpenRouter, one account and API for hundreds of models: https://openrouter.ai
+- "Jealousy Driven Development", @LukeberryPi on X (18 Aug 2026): the meme on asking a
+  second model
 - Android Bench 2.0, long agentic coding tasks, pass rate and cost: https://developer.android.com/bench
 - Freakshow FS315 "Handtaschenwaldi" (German podcast, 25 Nov 2026), chapter
   "AI Coding Performance": Ralf Stockmann on DeepSeek V4.1 Flash in OpenCode, Android
   Bench and Artificial Analysis: https://freakshow.fm/fs315-handtaschenwaldi
+
+## where things live
+
+- The four kinds of documentation (tutorials, how-to guides, reference, explanation):
+  the Divio documentation system by Daniele Procida, https://documentation.divio.com,
+  continued as Diátaxis, https://diataxis.fr
+- Git basics: https://github.com/git-guides
+- TUM's GitLab at the LRZ: https://gitlab.lrz.de
+- proespm-py3, the group's dashboard software: https://github.com/matkrin/proespm-py3
+- A heavier take on a group's shared toolbox: a curated conda-forge channel the agent
+  installs from, https://github.com/jan-janssen/conda-forge-contribution
+- A starter repo for a group's skills (Claude Code plugin marketplace):
+  [`templates/group-skills`](templates/group-skills); plugin docs:
+  https://code.claude.com/docs/en/plugin-marketplaces
 
 ## working with context
 

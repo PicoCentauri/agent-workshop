@@ -1,0 +1,14 @@
+{
+  "name": "our-group",
+  "owner": {
+    "name": "Our Group"
+  },
+  "description": "The skills our group's agents use.",
+  "plugins": [
+    {
+      "name": "group-skills",
+      "source": "./plugins/group-skills",
+      "description": "Skills our group's agents use: plotting style, instrument exports, wiki updates."
+    }
+  ]
+}

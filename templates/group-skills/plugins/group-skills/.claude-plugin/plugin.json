@@ -1,0 +1,8 @@
+{
+  "name": "group-skills",
+  "description": "Skills our group's agents use.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Our Group"
+  }
+}

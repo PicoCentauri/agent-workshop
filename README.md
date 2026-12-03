@@ -12,23 +12,28 @@ a one-hour version for a theory group.
 | [`talk/`](talk/) | the slides: Typst source, `config.typ` for the audience, PDF |
 | [`exercises/`](exercises/) | three hands-on blocks: a plotting skill, a handover, a knowledge-base discussion |
 | [`skills/`](skills/) | skills I use and mention, ready to install |
-| [`templates/`](templates/) | a starter `CLAUDE.md` for a lab project, and my real ones |
+| [`templates/`](templates/) | a starter `CLAUDE.md` for a lab project, my real ones, and a starter repo for a group's skills |
 | [`resources.md`](resources.md) | every link and source the slides use |
 
 ## The format
+
+One idea runs through all of it: **context is king**. The model is the same for all
+of us; what differs is what it knows when it starts. That holds for your agent, for
+the next student in the group, and for you in six months. So the workshop is as much
+about where a group keeps its knowledge (wiki, git, skills) as about agents.
 
 Every block is a short talk that ends either on the flipchart or in your own agent.
 
 | # | block | min | ends with |
 | --- | --- | --- | --- |
-| 00 | who is in the room | 10 | sticky notes: what you use it for, where you are uncomfortable |
-| 01 | chat vs. agent, head and body, my setup, open models, curated context | 19 | a game: how many questions until it is wrong in your field? |
-| 02 | extending it: CLAUDE.md, skills, MCP servers, eLabFTW, artifacts | 13 | |
-| 03 | agents at the instrument | 9 | discussion: which instruments take commands? |
-| 04 | **your turn: a plotting skill** | 25 | [`exercises/01-plot-skill`](exercises/01-plot-skill) |
-| 05 | memory and handover | 20 | [`exercises/02-handover`](exercises/02-handover) |
-| 06 | the team knowledge base | 19 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base) |
-| 07 | where it goes wrong, one rule each | 5 | |
+| 00 | who is in the room, the one idea | 10 | sticky notes: what you use it for, where you are uncomfortable |
+| 01 | agents: chat vs. agent, head and body, my setup, open models | 15 | a game: how many questions until it is wrong in your field? |
+| 02 | extending it: CLAUDE.md, skills, connectors, eLabFTW | 12 | |
+| 03 | **your turn: a plotting skill** | 25 | [`exercises/01-plot-skill`](exercises/01-plot-skill) |
+| 04 | **where does what live**: four kinds of documentation, wiki, git, a home for skills | 28 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base): the flipchart map |
+| 05 | memory and handover | 15 | [`exercises/02-handover`](exercises/02-handover) |
+| 06 | agents at the instrument | 7 | a short discussion |
+| 07 | where it goes wrong, one rule each | 8 | |
 
 For 90 minutes, set `short: true` in `talk/config.typ`: it drops the game, the
 artifact stretch and a few slides, and the speaker notes say which blocks to shorten.

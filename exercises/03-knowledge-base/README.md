@@ -1,62 +1,87 @@
-# 03: a team knowledge base
+# 03: where does your stuff live?
 
-15 minutes, the whole room, one flipchart.
+10 minutes, the whole room, one flipchart.
 
-> **What does this group know that is written down nowhere?**
+> **One sticky note per thing you own: a script, a protocol, a calibration file, a trick.**
 
-## Questions
+## Steps
 
-1. What got lost the last time someone left?
-2. Where does knowledge live today? (heads, Slack, eLabFTW, a USB stick, a folder on
-   someone's desktop, collab)
-3. Which of it should an agent be able to read? Which should it never see?
-4. Who curates it? If the answer is "nobody", then the agent does, and someone reviews.
+1. Draw the four kinds of documentation as a 2×2 on the flipchart (below). Leave room
+   next to it for "my head", "my desktop", "a USB stick".
+2. Everyone writes sticky notes for things they own and puts each where it lives
+   **now**.
+3. Together: move each note to where it **should** live. Kind (tutorial, how-to,
+   reference, explanation) and audience (personal, group, public).
+4. Pick **one** to fix this month: one place, one format, one person who checks.
 
-**Outcome:** one experiment to run for a month: one place, one format, one person who
-checks. Write it on the flipchart with a date to look at it again.
+Afterwards, photograph the flipchart and let an agent turn it into a draft
+"where things live" page for your group wiki. Review the draft before it goes up.
 
-## Options we discussed
+## The four kinds
 
-| where | good | bad |
+After the [Divio documentation system](https://documentation.divio.com) by Daniele
+Procida, now [Diátaxis](https://diataxis.fr).
+
+| kind | for | cooking analogy | in a lab | lives in | for the agent |
+| --- | --- | --- | --- | --- | --- |
+| **tutorial** | learning | teaching a child to cook | your first CV measurement, your first cluster job | the wiki (onboarding) | n/a: agents need no onboarding, students do |
+| **how-to guide** | a task | a recipe | calibrate the reference electrode, fit an impedance spectrum | the wiki, the repo's README | **skills**: a how-to written for the agent |
+| **reference** | information | an encyclopaedia entry on an ingredient | the paper, the manual, the sample record, API docs | Zotero, eLabFTW, docs generated from code | connectors, facts in `CLAUDE.md` |
+| **explanation** | understanding | an essay on the history of cooking | why we polish the electrode this way, why this model | the wiki, the thesis, decision records | the handover, the "why" in `CLAUDE.md` |
+
+Two things that are **not** documentation:
+
+- **the journal / lab notebook**: a raw log for you and your agent. Keep it out of the
+  shared wiki; share the distilled version.
+- **raw data**: eLabFTW or institutional storage; NOMAD or Zenodo when you publish.
+  Not in git.
+
+Page length follows the kind, not the reader: a tutorial stays short, a reference can
+be as long as it needs. That is also most of the answer to "pages for humans vs.
+pages for agents".
+
+## Not everything is a skill
+
+| if… | then it is… | example |
 | --- | --- | --- |
-| a git repo of markdown | versioned, greppable, agents read it natively | humans need git |
-| an Obsidian vault | markdown with links and a nice UI | syncing and permissions are your problem |
-| collab (Confluence) | where humans already look; the [`wiki`](../../skills/wiki) skill reads and writes it | XHTML storage format; pages must stay human-readable, so they are short |
-| eLabFTW | right next to the data, structured; the cluster runs an MCP server for it (register once, personal token) | written for lab records, not for prose |
-| Claude team projects | shared files and instructions inside Claude | only usable inside Claude |
-| an agent-kept wiki | written from the agent's own work, never forgets to update | needs review, or it fills up with noise |
+| people should learn it | a tutorial on the wiki | the group's established way to measure heights in the STM |
+| the agent should repeat it | a skill | your plotting style; cleaning one instrument's export |
+| it is a fact | reference | a sample record in eLabFTW, a line in `CLAUDE.md` |
+| it is a decision | explanation | a decision record, the handover |
 
-They are not exclusive. The real question is which one is the **source of truth**.
+Often it is both: the tutorial for people, and a skill that links to it.
 
-## The tension: pages for humans vs. pages for agents
+## Code has a life cycle
 
-Human pages are short, curated, and skip the obvious. Agent pages can be long, list
-every path and flag, and assume nothing. One proposal to argue about:
+personal repo → group repo → public, or deleted (which is fine).
 
-- **two layers per page**: a human summary on top, the agent appendix below or linked
-- **one `index.md`**: one line per page, so an agent can decide what to open without
-  reading everything
-- **keep raw agent journals out** of the shared space; share the distilled version
+Move it up when a second person uses it, when you copy it into a second project, or
+when it made a figure in a paper (then also archive that version, e.g. on Zenodo).
+Let most one-off analysis die, but in git, not on a desktop.
+
+| where | for |
+| --- | --- |
+| [gitlab.lrz.de](https://gitlab.lrz.de) | TUM's GitLab: internal and private work, TUM login |
+| [github.com](https://github.com) | public code and its community, e.g. [proespm-py3](https://github.com/matkrin/proespm-py3) |
+
+Git in one line: a commit is a save point, a diff shows what changed, and for your
+agent git is the undo button. Commit before you let it loose. More:
+[github.com/git-guides](https://github.com/git-guides).
+
+## Wikis rot
+
+Agents make keeping the wiki current cheap, not automatic. Someone still has to ask:
+
+> Read our wiki page on <topic>, compare it with what we did today, and show me the
+> diff you would make.
+
+and review the diff. Make it part of finishing a piece of work, like `/journal`.
 
 ## Background: an agent-written wiki
 
-*WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution*,
-Tang et al. (Google), [arXiv:2608.27454](https://arxiv.org/abs/2608.27454), Aug 2026.
-
-An agent runs tasks, and a "wiki maintainer" agent compiles the execution traces into
-a markdown wiki that persists across iterations:
-
-```
-raw/              execution traces, never edited
-wiki/index.md     one line per page: problem · root cause · fix
-wiki/patterns/    one short page per failure mode or strategy
-wiki/logs.md      chronological log
-skills/           the skills, each linked to the patterns behind it
-```
-
-Skill edits are kept only if they improve a validation score; the wiki is never rolled
-back. It reports gains across five benchmarks and several open models.
-
-What it is **not**: a team wiki. It is one agent learning from its own runs. What is
-worth stealing: short pages, a one-line index an agent can scan, and a log of what
-was tried and rejected.
+*WikiSkill*, Tang et al. (Google), [arXiv:2608.27454](https://arxiv.org/abs/2608.27454),
+Aug 2026: an agent compiles its own execution traces into a markdown wiki
+(`wiki/index.md` with one line per page: problem · root cause · fix, plus short
+pattern pages) that persists across iterations and feeds its skills. It is one agent
+learning from itself, not a team wiki, but the shape is worth stealing: short pages
+and a one-line index.
