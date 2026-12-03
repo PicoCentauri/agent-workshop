@@ -35,6 +35,8 @@ this field moves monthly, so check again before you rely on any of it.
   continued as Diátaxis, https://diataxis.fr
 - Git basics: https://github.com/git-guides
 - TUM's GitLab at the LRZ: https://gitlab.lrz.de
+- The GitHub and GitLab marks on the slides: Simple Icons (CC0), https://simpleicons.org;
+  the trademarks belong to GitHub and GitLab
 - proespm-py3, the group's dashboard software: https://github.com/matkrin/proespm-py3
 - A heavier take on a group's shared toolbox: a curated conda-forge channel the agent
   installs from, https://github.com/jan-janssen/conda-forge-contribution

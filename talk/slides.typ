@@ -659,26 +659,38 @@
   #note(size: 11.5pt)["we have important code pieces of how to do something that are not even inside a repository." — me, 2022]
 ]
 
-#slide(section: "04. github or gitlab")[
-  #v(0.3cm)
-  #table-panel(
-    keyw: 9.5em, size: 12.5pt,
-    text(fill: accent)[gitlab.lrz.de], [tum's gitlab. internal and private work, your tum login],
-    text(fill: accent)[github.com], [public code and its community. most software you use lives there, proespm too],
-  )
-  #v(0.45cm)
-  #b([same git underneath], sub: [the choice is about who should see it, not about the tool], size: 13.5pt)
-  #b([you need a github account anyway], sub: [issues and discussions of nearly every package you use live there], size: 13.5pt)
-]
-
 #slide(section: "04. git, the essence")[
   #v(0.15cm)
   #b([repo, commit, diff], sub: [a folder with a history. a commit is a save point. a diff shows exactly what changed], size: 13.5pt)
   #b([git is the undo button for your agent], sub: [commit before you let it loose. git diff shows what it really did. one command takes it back], size: 13.5pt)
-  #b([issue, pull request, review], sub: [how strangers fix each other's code. a good first pr: a typo in the docs, in the web editor], size: 13.5pt)
-  #b([ask well, people and agents alike], sub: [what you expected, what happened instead, and a minimal example. be kind to whoever helps], size: 13.5pt)
+  #b([a branch is a safe place to try something], sub: [if it works, merge it. if not, throw it away. the main line never noticed], size: 13.5pt)
+  #b([all of it lives on your laptop], sub: [git needs no server. the next slide is about where the history goes online], size: 13.5pt)
   #v(0.3cm)
   #note[no git course today: github.com/git-guides. and your agent knows git better than most of us.]
+]
+
+#slide(section: "04. github and gitlab: git, online")[
+  #v(0.15cm)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 0.8cm,
+    block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%)[
+      #grid(columns: (1.4cm, 1fr), column-gutter: 0.4cm, align: horizon,
+        image("img/gitlab.svg", width: 1.2cm),
+        [#text(size: 15pt, fill: accent)[gitlab.lrz.de] \ #text(size: 10.5pt, fill: muted)[tum's gitlab. internal and private, your tum login]])
+    ],
+    block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%)[
+      #grid(columns: (1.4cm, 1fr), column-gutter: 0.4cm, align: horizon,
+        image("img/github.svg", width: 1.2cm),
+        [#text(size: 15pt, fill: accent)[github.com] \ #text(size: 10.5pt, fill: muted)[public code and its community. proespm lives here]])
+    ],
+  )
+  #v(0.45cm)
+  #b([two backends for the same git], sub: [they store the history online and add what a team needs around it. the choice is who should see it], size: 13.5pt)
+  #b([issues, pull requests, review], sub: [the discussion lives next to the code. a good first pr: a typo in the docs, fixed in the web editor], size: 13.5pt)
+  #b([ask well, people and agents alike], sub: [what you expected, what happened instead, a minimal example. be kind to whoever helps], size: 13.5pt)
+  #v(0.2cm)
+  #note[you need a github account anyway: the issues of nearly every package you use live there.]
 ]
 
 #slide(section: "04. a home for the group's skills")[
