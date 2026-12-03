@@ -672,12 +672,14 @@
   #grid(
     columns: (1fr, 1fr),
     gutter: 0.8cm,
-    block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%)[
+    block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%, height: 3.2cm)[
+      #set align(horizon)
       #grid(columns: (1.4cm, 1fr), column-gutter: 0.4cm, align: horizon,
         image("img/gitlab.svg", width: 1.2cm),
         [#text(size: 15pt, fill: accent)[gitlab.lrz.de] \ #text(size: 10.5pt, fill: muted)[where i keep confidential work. tum login]])
     ],
-    block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%)[
+    block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%, height: 3.2cm)[
+      #set align(horizon)
       #grid(columns: (1.4cm, 1fr), column-gutter: 0.4cm, align: horizon,
         image("img/github.svg", width: 1.2cm),
         [#text(size: 15pt, fill: accent)[github.com] \ #text(size: 10.5pt, fill: muted)[code that should be seen outside the lab, and get contributors from other labs. proespm lives here]])
