@@ -1,6 +1,6 @@
-# 03: where does your stuff live?
+# 02: where does your stuff live?
 
-10 minutes, the whole room. On a whiteboard if there is one, otherwise out loud, with
+8 minutes, the whole room. On a whiteboard if there is one, otherwise out loud, with
 one person typing into a shared note on the projector.
 
 > **Name the things you own: a script, a protocol, a calibration file, a trick.**

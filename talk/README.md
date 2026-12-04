@@ -13,7 +13,7 @@ typst compile slides.typ          # -> slides.pdf
 | `img/` | two memes, the github and gitlab marks (simple icons, CC0), and da vinci's vitruvian man (public domain, via wikimedia commons) |
 
 `short: true` in `config.typ` removes every slide wrapped in `opt[...]` for the
-90-minute version; set `pause: none` there too, or the break slide stays. A case study is switched off with `cases: (sim_loop: false, ...)`.
+90-minute version, and `mins(long, short)` in `slides.typ` switches the minutes on the task slides; set `pause: none` there too, or the break slide stays. A case study is switched off with `cases: (sim_loop: false, ...)`.
 
 To add an audience-specific example, put it in `cases/<name>.typ` (start the file
 with `#import "../theme.typ": *`), add a switch to `config.typ`, and include it in

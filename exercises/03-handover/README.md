@@ -1,6 +1,6 @@
-# 02: a handover
+# 03: a handover
 
-10 minutes, with your neighbour.
+7 minutes, with your neighbour.
 
 > **Let your agent write a handover for something you are working on right now.**
 

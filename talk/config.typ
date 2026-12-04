@@ -8,7 +8,7 @@
   footer:  "e-conversion // tum",
   shell:   "philip@e-conversion:~$",
   date:    "2026-12-08",
-  repo:    "github.com/PicoCentauri/agent-workshop",
+  repo:    "github.com/picocentauri/agent-workshop",
   mail:    "philip.loche@tum.de",
   matrix:  "@go59git:tum.de",
 

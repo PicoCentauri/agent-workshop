@@ -6,6 +6,10 @@
 #import "config.typ": cfg
 #import "theme.typ": *
 
+// minutes on the task slides: (2 h, 90 min)
+#let mins(long, short) = if cfg.short { str(short) } else { str(long) }
+
+
 #show: setup.with(cfg)
 
 // slides wrapped in opt[...] disappear in the 90-minute version
@@ -83,7 +87,7 @@
 ]
 
 #task(
-  "00. who is in the room — 10 minutes",
+  "00. who is in the room — " + mins(8, 6) + " minutes",
   [> one line per question. we collect them, on the board or out loud.],
   b([what are you clauding?], sub: [the thing you actually used it for this week], size: 14pt),
   b([where are you uncomfortable?], sub: [what you would not let it touch, or would not tell it], size: 14pt),
@@ -93,7 +97,29 @@
 
 // ══ 01. agents ══════════════════════════════════════════════════════
 
-#divider("01", [agents], sub: [chat or agent, head and body, open models, the context window, tokens], ends: [a look inside your own agent], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+#divider("01", [agents], sub: [chat or agent, head and body, open models, the context window, tokens], ends: [#if cfg.short [a tour of the app] else [a tour of the app, and a game if there is time]], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+
+#slide(section: "01. what it is")[
+  #v(0.25cm)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 1.0cm,
+    {
+      b([reads and writes your files], sub: [runs your shell, searches the web], size: 13pt)
+      b([enormous working memory], sub: [no memory of yesterday], size: 13pt)
+      b([shallow expertise in nearly everything], sub: [electrochemistry and your python env alike], size: 13pt)
+      b([never gets bored], sub: [the 200th spectrum gets the care of the first], size: 13pt)
+    },
+    {
+      b([credulous], sub: [believes you, the paper, its first hypothesis], size: 13pt)
+      b([sycophantic], sub: [agrees with you. and with the opposite], size: 13pt)
+      b([biased to action], sub: [would rather do the wrong thing than ask], size: 13pt)
+      b([uncalibrated], sub: [sounds the same whether right or wrong], size: 13pt)
+    },
+  )
+  #v(0.3cm)
+  #align(center)[#text(size: 15pt, fill: accent)[an eager collaborator with no instinct for self-doubt]]
+]
 
 
 #slide(section: "01. chat or agent")[
@@ -121,7 +147,7 @@
     },
   )
   #v(0.35cm)
-  #prompt([live: same question, same folder of raw files. once in the chat, once in claude code.], size: 12pt)
+  #prompt([live, twice, on the same folder of raw files: the chat at the end of this block, claude code before your hands-on.], size: 12pt)
   #v(0.2cm)
   #note[my default loop: the chat writes the markdown brief, the agent executes it. more on my setup in a minute.]
 ]
@@ -137,7 +163,7 @@
       v(0.1em)
       text(size: 10pt, fill: muted)[the language model]
       v(0.6em)
-      b([predicts the next token], size: 12pt)
+      b([predicts the next token], sub: [a token: a word, or a piece of one], size: 12pt)
       b([has read most of the internet], size: 12pt)
       b([no hands, no memory of yesterday], size: 12pt)
     },
@@ -160,6 +186,25 @@
   #note[same head, different body, different animal. most of today is about the body.]
 ]
 
+#slide(section: "01. what is already on your plan")[
+  #v(0.05cm)
+  #table-panel(
+    keyw: 8.4em, size: 11.5pt,
+    text(fill: accent)[chat], [questions, papers, turning a vague idea into a brief],
+    text(fill: accent)[projects], [a chat with standing files and instructions. shareable in the team],
+    text(fill: accent)[artifacts], [a page instead of an answer: a plot you can hover, a tracker],
+    text(fill: accent)[connectors], [access to other systems, via mcp: your literature, your lab notebook],
+    text(fill: accent)[skills], [recipes it loads when relevant. markdown, sometimes code],
+    text(fill: accent)[claude science], [research connectors and skills, made for this plan #text(fill: muted)[(beta)]],
+    text(fill: accent)[cowork], [the agent on your desktop, for files that are not code],
+    text(fill: accent)[claude code], [the agent in a terminal. most of my work happens here],
+  )
+  #v(0.35cm)
+  #note(size: 11pt)[the team plan for scientists includes all of it. an admin switches featured connectors and skills\
+  on or off for the whole team. a connector that needs a login: each of you signs in with your own account.\
+  your own skills: you add them in your own app, if the team allows it. admins can add a skill for everyone.]
+]
+
 #slide(section: "01. my setup, in one slide")[
   #v(0.1cm)
   #table-panel(
@@ -172,26 +217,7 @@
   )
   #v(0.45cm)
   #b([the brief is a markdown file], sub: [so it survives the move from phone to laptop, and from chat to agent], size: 13pt)
-  #b([one unit of work per session, then /journal], sub: [the next session reads it first], size: 13pt)
-]
-
-#slide(section: "01. what is already on your plan")[
-  #v(0.05cm)
-  #table-panel(
-    keyw: 8.4em, size: 11.5pt,
-    text(fill: accent)[chat], [questions, papers, turning a vague idea into a brief],
-    text(fill: accent)[projects], [a chat with standing files and instructions. shareable in the team],
-    text(fill: accent)[artifacts], [a page instead of an answer: a plot you can hover, a tracker],
-    text(fill: accent)[connectors], [mcp servers: your literature, your lab notebook, your databases],
-    text(fill: accent)[skills], [recipes it loads when relevant. markdown, sometimes code],
-    text(fill: accent)[claude science], [research connectors and skills, made for this plan #text(fill: muted)[(beta)]],
-    text(fill: accent)[cowork], [the agent on your desktop, for files that are not code],
-    text(fill: accent)[claude code], [the agent in a terminal. most of my work happens here],
-  )
-  #v(0.35cm)
-  #note(size: 11pt)[the team plan for scientists includes all of it. an admin switches featured connectors and skills\
-  on or off for the whole team. a connector that needs a login: each of you signs in with your own account.\
-  your own skills: you add them in your own app, if the team allows it. admins can add a skill for everyone.]
+  #b([one unit of work per session, then /journal], sub: [a skill that logs the session. the next one reads it first], size: 13pt)
 ]
 
 #slide(section: "01. swap the head, swap the body")[
@@ -278,7 +304,7 @@
   )
   #v(0.45cm)
   #b([same model name, different model],
-    sub: [in atlas, our e-conversion assistant, the cheapest openrouter provider (fp4) silently dropped tool-call arguments. we now route by quantization], size: 13pt)
+    sub: [in atlas, our e-conversion assistant, the cheapest openrouter provider ran a compressed (fp4) copy that silently dropped tool-call arguments. we now check what a provider runs], size: 13pt)
   #b([could e-conversion host a head for all of us?],
     sub: [one model on our own hardware, behind whatever body you like. something to discuss, not a promise], size: 13pt)
   #v(0.2cm)
@@ -344,13 +370,13 @@
       text(fill: muted)[you], text(fill: muted)[what fills the window], text(fill: muted)[do this],
       text(fill: accent)[read papers], [every page of every pdf], [give it the section, not the folder],
       text(fill: accent)[analyse data], [the raw numbers, if you paste them], [let it run code on the file. it reads ten lines, not ten thousand],
-      text(fill: accent)[code with tests], [test output, logs, every file it opens], [one task per session, a fresh one for the next. let a subagent run the tests and report back],
-      text(fill: accent)[work all day], [everything so far, then a lossy summary], [before it compacts: the journal or a handover. start fresh from that],
+      text(fill: accent)[code with tests], [test output, logs, every file it opens], [one task per session, a fresh one for the next. let a second agent (a subagent) run the tests and report back],
+      text(fill: accent)[work all day], [everything so far, then a lossy summary], [before it compacts: the journal or a handover (block 05). start fresh from that],
       text(fill: accent)[the group wiki], [whatever it finds, old pages included], [short pages, a one-line index. block 04],
     )
   ]
   #v(0.35cm)
-  #b([always on: CLAUDE.md, skill descriptions, connector tools], sub: [paid on every turn. keep CLAUDE.md short, put the long how-to in a skill: it loads only when needed], size: 13pt)
+  #b([always on: CLAUDE.md, skill descriptions, connector tools], sub: [paid on every turn. CLAUDE.md holds its standing instructions (block 02): keep it short, put the long how-to in a skill], size: 13pt)
   #v(0.05cm)
   #note[the rest of this workshop is how to fill the window well: CLAUDE.md, skills, connectors, handovers.]
 ]
@@ -378,38 +404,16 @@
   #text(size: 10.5pt, fill: muted)[orders of magnitude, from my own use. in claude code, /usage shows yours: the real numbers move.]
 ]
 
-#opt[
-  #task(
-    "01. look inside — 3 minutes",
-    [> in claude code, type /context, then /usage.\
-     #h(1.05em) in the app: start a new chat more often than you think.],
-    b([what takes the space before you have typed anything?], sub: [system prompt, tools, connectors, your CLAUDE.md], size: 14pt),
-    b([how full is it after an hour of work?], sub: [open a session you used today and look again], size: 14pt),
-    ends: [the first line you would cut is your first CLAUDE.md edit.],
-  )
-]
-
-#slide(section: "01. what it is")[
-  #v(0.25cm)
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 1.0cm,
-    {
-      b([reads and writes your files], sub: [runs your shell, searches the web], size: 13pt)
-      b([enormous working memory], sub: [no memory of yesterday], size: 13pt)
-      b([shallow expertise in nearly everything], sub: [electrochemistry and your python env alike], size: 13pt)
-      b([never gets bored], sub: [the 200th spectrum gets the care of the first], size: 13pt)
-    },
-    {
-      b([credulous], sub: [believes you, the paper, its first hypothesis], size: 13pt)
-      b([sycophantic], sub: [agrees with you. and with the opposite], size: 13pt)
-      b([biased to action], sub: [would rather do the wrong thing than ask], size: 13pt)
-      b([uncalibrated], sub: [sounds the same whether right or wrong], size: 13pt)
-    },
-  )
-  #v(0.3cm)
-  #align(center)[#text(size: 15pt, fill: accent)[an eager collaborator with no instinct for self-doubt]]
-]
+#task(
+  "01. on my laptop: the app — " + mins(4, 3) + " minutes",
+  [> the same folder of raw files, now in the claude app:\
+   #h(1.05em) what is in here? plot the cv.],
+  b([a chat, then a project], sub: [i upload the file and ask. a project keeps files and instructions for the next chat], size: 13.5pt),
+  b([settings: connectors and skills], sub: [where you switch on e-conversion and elabftw, and where your skill goes in block 03], size: 13.5pt),
+  b([an artifact], sub: [the plot as a page you can hover], size: 13.5pt),
+  b([settings: usage], sub: [how much of your five hours and your week is gone], size: 13.5pt),
+  ends: [new topic, new chat. the window fills faster than you think.],
+)
 
 #opt[
   #task(
@@ -448,7 +452,7 @@
     block(fill: panel, inset: 11pt, radius: 2pt, width: 100%)[
       #text(size: 13pt, fill: accent)[\~/.claude/CLAUDE.md #h(1em) #text(size: 10pt, fill: muted)[global]]
       #v(0.2em)
-      #text(size: 11.5pt)[how it talks to me. always loaded.]
+      #text(size: 11.5pt)[how it talks to me: tables with numbers, short briefs. always loaded.]
     ],
     block(fill: panel, inset: 11pt, radius: 2pt, width: 92%)[
       #text(size: 13pt, fill: accent)[proposals/CLAUDE.md #h(1em) #text(size: 10pt, fill: muted)[domain]]
@@ -484,7 +488,7 @@
 #slide(section: "02. a CLAUDE.md for a lab project")[
   #v(0.15cm)
   #excerpt(
-    [templates/CLAUDE.experimental.md],
+    [templates/CLAUDE.experimental.md #h(0.5em) #text(fill: dim)[(excerpt)]],
     [#cmd[] raw instrument files are read-only. never edit, rename or "clean" them in place.],
     [#cmd[] every number in a figure or table traces back to a raw file. say which.],
     [#cmd[] units in every column name and every axis label.],
@@ -502,9 +506,9 @@
     keyw: 7.6em, size: 11.5pt,
     text(fill: accent)[/journal], [end of session: a dated journal entry the next session reads first],
     text(fill: accent)[/wiki], [reads our group pages on collab. writes only after i approve the diff],
-    text(fill: accent)[/hpc], [slurm: submit, status, sync, fetch #text(size: 9.5pt, fill: muted)[— github.com/PicoCentauri/hpc-tools]],
+    text(fill: accent)[/hpc], [slurm: submit, status, sync, fetch #text(size: 9.5pt, fill: muted)[— github.com/picocentauri/hpc-tools]],
     text(fill: accent)[zotero], [my library as context. it cites what i have actually read],
-    text(fill: accent)[eLabFTW], [the lab notebook, through e-conversion's mcp proxy. #text(fill: accent)[next slide]],
+    text(fill: accent)[elabftw], [the lab notebook, through e-conversion's mcp proxy. #text(fill: accent)[next slide]],
   )
   #v(0.4cm)
   #b([a #text(fill: accent)[skill] is a CLAUDE.md with a name and a trigger],
@@ -515,12 +519,12 @@
 
 #slide(section: "02. the lab notebook as a connector")[
   #v(0.2cm)
-  #b([e-conversion runs an mcp server for eLabFTW],
-    sub: [behind a registration page: paste your eLabFTW url and api key once, get a personal mcp url, valid 30 days], size: 13.5pt)
+  #b([e-conversion runs an mcp server for elabftw],
+    sub: [behind a registration page: paste your elabftw url and api key once, get a personal mcp url, valid 30 days], size: 13.5pt)
   #b([three profiles: read-only, hybrid, full],
     sub: [read-only browses and searches. hybrid adds publishing and metadata. start read-only], size: 13.5pt)
   #b([add the url as a connector in claude, or use it inside atlas],
-    sub: [atlas also knows e-conversion's papers and people. same setup for datatagger], size: 13.5pt)
+    sub: [atlas, e-conversion's assistant, also knows our papers and people. same setup for datatagger], size: 13.5pt)
   #v(0.3cm)
   #prompt([> find last month's impedance runs on sample b7, plot them in our style,\
    #h(1.05em) attach the figure to the experiment, and tell me what you changed.], size: 12.5pt)
@@ -543,7 +547,7 @@
 
 // ══ 03. your turn: a plotting skill ═══════════════════════════════════
 
-#divider("03", [your turn: a plotting skill], sub: [the conversation you keep having with your prof, written down once], ends: [hands-on in pairs, 22 minutes], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+#divider("03", [your turn: a plotting skill], sub: [the conversation you keep having with your prof, written down once], ends: [a look at claude code, then hands-on in pairs, #mins(18, 15) minutes], blocks: ("01", "02", "03", "04", "05", "06", "07"))
 
 
 #slide(section: "03. a conversation you know")[
@@ -571,7 +575,7 @@
     [#cmd[] why is the column blocked if there is a figure? not a good reading style.],
   )
   #v(0.45cm)
-  #b([every one of these is now a line in my CLAUDE.md], sub: [legends inside the panel in an empty region, labels once per shared axis, the reference in black, our model in one strong hue], size: 13pt)
+  #b([every one of these now lives in my plotting skill, not in my global CLAUDE.md], sub: [legends inside the panel in an empty region, labels once per shared axis, the reference in black, our model in one strong hue], size: 13pt)
   #note[it never gets offended. it also never remembers, unless you write it down.]
 ]
 
@@ -588,7 +592,7 @@
       └── plot\_helpers.py #h(0.4em) #text(fill: muted)[load, label]
     ],
     excerpt(
-      [sci-plot/SKILL.md], size: 11pt,
+      [sci-plot/SKILL.md #h(0.5em) #text(fill: dim)[(excerpt)]], size: 11pt,
       raw("---"),
       [name: sci-plot],
       [description: use whenever making a figure from experimental data ...],
@@ -605,7 +609,17 @@
 ]
 
 #task(
-  "03. your turn — 25 minutes",
+  "03. on my laptop: claude code — " + mins(3, 2) + " minutes",
+  [> the same folder, now in claude code:\
+   #h(1.05em) what is in here? plot the cv.],
+  b([it walks over to the data], sub: [reads the files, says what it found, asks before it runs anything], size: 13.5pt),
+  b([/context], sub: [what fills the window before you have typed a word: system prompt, tools, your CLAUDE.md], size: 13.5pt),
+  b([where things live], sub: [CLAUDE.md in the project folder, your skills in ~/.claude/skills/, the limits in /usage], size: 13.5pt),
+  ends: [in the app instead? settings, skills, upload a zip. same skill, same rules.],
+)
+
+#task(
+  "03. your turn — " + mins(18, 15) + " minutes",
   [> make one good figure from a raw file.\
    #h(1.05em) then teach your agent to make it again.],
   b([pick a file], sub: [exercises/01-plot-skill/data: a cyclic voltammogram, an xrd pattern, an impedance spectrum. or your own], size: 13pt),
@@ -688,14 +702,14 @@
       row-gutter: 0.65em, column-gutter: 0.8em,
       text(fill: muted)[kind], text(fill: muted)[for people], text(fill: muted)[for the agent],
       text(fill: accent)[tutorial], [the wiki: onboarding pages], text(fill: muted)[agents need no onboarding. students do],
-      text(fill: accent)[how-to], [the wiki, the repo's readme], [skills: a how-to written for the agent],
-      text(fill: accent)[reference], [papers in zotero, manuals, eLabFTW records], [connectors, the facts in CLAUDE.md],
+      text(fill: accent)[how-to], [the wiki, the readme next to the code], [skills: a how-to written for the agent],
+      text(fill: accent)[reference], [papers in zotero, manuals, elabftw records], [connectors, the facts in CLAUDE.md],
       text(fill: accent)[explanation], [the wiki, the thesis, decision records], [the handover, the "why" in CLAUDE.md],
     )
   ]
   #v(0.35cm)
   #b([not documentation: the journal], sub: [a raw log, for you and your agent. keep it out of the shared wiki], size: 13pt)
-  #b([not in git: raw data], sub: [eLabFTW or institutional storage; nomad or zenodo when you publish], size: 13pt)
+  #b([not next to the code: raw data], sub: [elabftw or institutional storage; nomad or zenodo when you publish], size: 13pt)
   #note[page length follows the kind, not the reader. a tutorial stays short; a reference can be as long as it needs.]
 ]
 
@@ -703,7 +717,7 @@
   #v(0.3cm)
   #b([people should learn it #text(fill: muted)[→] a tutorial on the wiki], sub: [the stm heights. a skill would teach the agent and leave the sixth student in the dark], size: 14pt)
   #b([the agent should repeat it #text(fill: muted)[→] a skill], sub: [your plotting style. the export you clean the same way every week], size: 14pt)
-  #b([it is a fact #text(fill: muted)[→] reference], sub: [eLabFTW, the paper, a line in CLAUDE.md], size: 14pt)
+  #b([it is a fact #text(fill: muted)[→] reference], sub: [elabftw, the paper, a line in CLAUDE.md], size: 14pt)
   #b([it is a decision #text(fill: muted)[→] explanation], sub: [a decision record, the handover], size: 14pt)
   #v(0.3cm)
   #note[often it is both: the tutorial for people, and a skill that links to it.]
@@ -713,10 +727,10 @@
   #v(0.2cm)
   #b([the old problem: nobody updates the wiki], sub: [the page is from 2019. the setup changed twice since], size: 14pt)
   #b([agents make updating cheap, not automatic], sub: [someone still has to say: read the page, compare it with what we did, propose a change], size: 14pt)
-  #b([so make it part of finishing], sub: [/journal for me, /wiki for the group. i approve every diff before it goes out], size: 14pt)
+  #b([so make it part of finishing], sub: [/journal for me, /wiki for the group. i approve every change before it goes out], size: 14pt)
   #v(0.3cm)
   #prompt([> read our wiki page on regenerating the glovebox, compare it with what we did\
-   #h(1.05em) today, and show me the diff you would make.], size: 12.5pt)
+   #h(1.05em) today, and show me the changes you would make.], size: 12.5pt)
   #v(0.25cm)
   #note[the human effort shrinks to one prompt and one review. it does not go away.]
 ]
@@ -741,21 +755,6 @@
   #b([it is one agent learning from itself, not a team wiki],
     sub: [but the shape is worth stealing: short pages, a one-line index], size: 13pt)
 ]
-]
-
-#slide(section: "04. code has a life cycle")[
-  #v(0.1cm)
-  #align(center)[
-    #text(size: 15pt)[personal repo #text(fill: accent)[→] group repo #text(fill: accent)[→] public]
-    #h(1.2em) #text(size: 12pt, fill: muted)[(or deleted, which is fine)]
-  ]
-  #v(0.35cm)
-  #b([move it up when], sub: [a second person uses it · you copy it into a second project · it made a figure in a paper], size: 13pt)
-  #b([let most one-off analysis die], sub: [but let it die in git, not on a desktop], size: 13pt)
-  #b([your dashboard: proespm-py3], sub: [the group depends on it, it lives under one person's github account. lines are blurry, and that is normal], size: 13pt)
-  #b([agents make code cheap to write, so it sprawls], sub: [they also make promoting it cheap: "turn this notebook into a package with tests"], size: 13pt)
-  #v(0.15cm)
-  #note(size: 11.5pt)["we have important code pieces of how to do something that are not even inside a repository." — me, 2022]
 ]
 
 #slide(section: "04. git, the essence")[
@@ -794,9 +793,24 @@
   #note[you need a github account anyway: the issues of nearly every package you use live there.]
 ]
 
+#slide(section: "04. code has a life cycle")[
+  #v(0.1cm)
+  #align(center)[
+    #text(size: 15pt)[personal repo #text(fill: accent)[→] group repo #text(fill: accent)[→] public]
+    #h(1.2em) #text(size: 12pt, fill: muted)[(or deleted, which is fine)]
+  ]
+  #v(0.35cm)
+  #b([move it up when], sub: [a second person uses it · you copy it into a second project · it made a figure in a paper], size: 13pt)
+  #b([let most one-off analysis die], sub: [but let it die in git, not on a desktop], size: 13pt)
+  #b([your dashboard: proespm-py3], sub: [the group depends on it, it lives under one person's github account. lines are blurry, and that is normal], size: 13pt)
+  #b([agents make code cheap to write, so it sprawls], sub: [they also make promoting it cheap: "turn this notebook into a package with tests"], size: 13pt)
+  #v(0.15cm)
+  #note(size: 11.5pt)["we have important code pieces of how to do something that are not even inside a repository." — me, 2022]
+]
+
 #slide(section: "04. a home for the group's skills")[
   #v(0.25cm)
-  #b([one repo with the skills your group's agents use], sub: [on github or gitlab. everyone installs it once: #raw("/plugin install group-skills --marketplace <owner>/<repo>")], size: 13.5pt)
+  #b([one repo with the skills your group's agents use], sub: [a claude code plugin on github or gitlab. install once: #raw("/plugin install group-skills --marketplace <owner>/<repo>")], size: 13.5pt)
   #b([a tool and its skill belong together], sub: [my hpc-tools: the script and the skill that drives it, in one repo, versioned together], size: 13.5pt)
   #b([review a skill like code], sub: [it runs with your permissions, on your data], size: 13.5pt)
   #v(0.3cm)
@@ -804,10 +818,10 @@
 ]
 
 #task(
-  "04. where does your stuff live — 10 minutes",
+  "04. where does your stuff live — " + mins(8, 6) + " minutes",
   [> name the things you own:\
    #h(1.05em) a script, a protocol, a calibration file, a trick.],
-  b([put it where it lives now], sub: [the wiki, a repo, eLabFTW, zotero. or "my head", "my desktop", "a usb stick"], size: 14pt),
+  b([put it where it lives now], sub: [the wiki, a repo, elabftw, zotero. or "my head", "my desktop", "a usb stick"], size: 14pt),
   b([then move it to where it should live], sub: [tutorial, how-to, reference, explanation. personal, group, public], size: 14pt),
   b([pick one to fix this month], size: 14pt),
   ends: [we collect it on the board or in a shared note. one agent pass turns that into a draft "where things live" page for your wiki.],
@@ -905,7 +919,7 @@
 #slide(section: "05. the prompt that writes one")[
   #v(0.15cm)
   #excerpt(
-    [exercises/02-handover/prompt.md], size: 11.5pt,
+    [exercises/03-handover/prompt.md #h(0.5em) #text(fill: dim)[(excerpt)]], size: 11.5pt,
     [#cmd[] write HANDOVER.md for a colleague who has never seen this project.],
     [#cmd[] start with a tl;dr of at most five lines that a human reads in 30 seconds.],
     [#cmd[] then a section for their agent: goal, state, decisions with reasons,],
@@ -918,7 +932,15 @@
 ]
 
 #task(
-  "05. your turn — 10 minutes",
+  "05. on my laptop: a handover — 2 minutes",
+  [> write HANDOVER.md for a colleague who has never seen this project.],
+  b([on a real project of mine], sub: [it reads the journal, the git log and the code. minutes for it, none for me], size: 13.5pt),
+  b([then a fresh session gets only the file], sub: [and i ask it something it could not know otherwise], size: 13.5pt),
+  ends: [your turn: the same prompt, on your project.],
+)
+
+#task(
+  "05. your turn — " + mins(7, 6) + " minutes",
   [> let your agent write a handover for something you are working on right now.],
   b([swap with your neighbour], size: 14pt),
   b([they read only the tl;dr], sub: [do they know what it is and where it stands?], size: 14pt),
@@ -936,20 +958,22 @@
 #slide(section: "06. a ladder for the lab")[
   #v(0.25cm)
   #b([#text(fill: accent)[1] #h(0.3em) it reads],
-    sub: [instrument exports, logs, the eLabFTW entry. any agent, today], size: 14pt)
+    sub: [instrument exports, logs, the elabftw entry. any agent, today], size: 14pt)
   #b([#text(fill: accent)[2] #h(0.3em) it writes, you run],
     sub: [the measurement script, the sequence file, the sweep. you press start], size: 14pt)
   #b([#text(fill: accent)[3] #h(0.3em) it runs],
     sub: [closed loop: measure, look, choose the next point. needs an instrument that takes commands], size: 14pt)
-  #b([where it is going: the model hardware standard],
-    sub: [anthropic, research preview, aug 2026, with hhmi janelia. mcp for devices: "get temperature", "set temperature". waitlist only], size: 14pt)
+  #if cfg.short [
+    #b([where it is going: the model hardware standard],
+      sub: [anthropic, research preview, aug 2026, with hhmi janelia. mcp for devices: "get temperature", "set temperature". waitlist only], size: 14pt)
+  ]
 ]
 
 #opt[
 #slide(section: "06. the model hardware standard")[
   #v(0.2cm)
   #b([anthropic, research preview, 27 aug 2026],
-    sub: [started with hhmi janelia. "a shared specification for AI agents to safely operate physical devices"], size: 13.5pt)
+    sub: [started with hhmi janelia. "a shared specification for ai agents to safely operate physical devices"], size: 13.5pt)
   #b([a device describes itself, a common driver talks to it],
     sub: [read/write primitives: get temperature, set temperature. via mcp, a cli, or an api], size: 13.5pt)
   #b([one janelia rig: seven vendor programs, now one interface],
@@ -962,10 +986,10 @@
 ]
 
 #task(
-  "06. your instruments — 5 minutes",
+  "06. your instruments — 3 minutes",
   [> which of your instruments takes commands from a computer?],
   b([where could an agent run the next variation for you?], sub: [a temperature series, a potential sweep, an overnight repeat], size: 14pt),
-  b([where should it only watch?], sub: [monitoring, logging into eLabFTW, flagging drift], size: 14pt),
+  b([where should it only watch?], sub: [monitoring, logging into elabftw, flagging drift], size: 14pt),
   b([where must it never touch?], size: 14pt),
   ends: [open discussion. i take notes, they go on the wiki page from block 04.],
 )
@@ -994,7 +1018,7 @@
 ]
 
 #task(
-  "07. one rule each — 5 minutes",
+  "07. one rule each — " + mins(4, 3) + " minutes",
   [> back to what we collected at the start. what moved?],
   b([one rule you will follow from tomorrow], sub: [say it out loud. it is your first CLAUDE.md line], size: 14pt),
   b([what did we not answer?], sub: [that is the next workshop], size: 14pt),
@@ -1009,13 +1033,13 @@
       text(size: 9.5pt, fill: muted)[#where])
     v(0.3em)
   }
-  #r([b. rolauffs et al.], [rethinking the scientific method in the age of AI],
+  #r([b. rolauffs et al.], [rethinking the scientific method in the age of ai],
      [nature reviews bioengineering, january 2026 #h(0.5em)·#h(0.5em) the basis of the risk slides])
   #r([l. tang et al. (google)], [wikiskill: agent experience compiled into persistent knowledge],
-     [arXiv:2608.27454, august 2026])
+     [arxiv 2608.27454, august 2026])
   #r([anthropic], [previewing the model hardware standard], [anthropic.com/news/model-hardware-standard-research-preview, 27 august 2026])
   #r([m. zechner], [what i learned building an opinionated and minimal coding agent], [mariozechner.at, november 2025 #h(0.5em)·#h(0.5em) the pi harness])
-  #r([fission-ai], [openspec: spec-driven development for coding agents], [github.com/Fission-AI/OpenSpec])
+  #r([fission-ai], [openspec: spec-driven development for coding agents], [github.com/fission-ai/openspec])
   #r([k. hong, a. troynikov, j. huber (chroma)], [context rot: how increasing input tokens impacts llm performance], [trychroma.com/research/context-rot, july 2025])
   #r([google android], [android bench 2.0 · artificial analysis], [developer.android.com/bench #h(0.5em)·#h(0.5em) artificialanalysis.ai])
   #r([t. pritlove, r. stockmann et al.], [freakshow fs315 "handtaschenwaldi"], [freakshow.fm, 25 november 2026, chapter "ai coding performance" (german)])
@@ -1027,8 +1051,8 @@
   #v(0.2cm)
   #text(size: 17pt, fill: accent)[i did not write this talk either]
   #v(0.5cm)
-  #b([what i gave it], sub: [a braindump, last workshop's repo, a colleague's deck, a podcast transcript, one keynote slide], size: 13pt)
-  #b([what it gave back], sub: [the agenda, every slide, the exercises, the skills, the repo, this sentence], size: 13pt)
+  #b([what i gave it], sub: [a braindump, last workshop's repo, a colleague's deck, a podcast transcript, one keynote slide, three months of my journals and prompts, my CLAUDE.md files and skills, a review from our team lead], size: 13pt)
+  #b([what it gave back], sub: [the agenda, every slide, the exercises, the new skills, the repo, this sentence], size: 13pt)
   #b([what i did], sub: [picked the topics, argued with the drafts, pressed compile], size: 13pt)
   #v(0.5cm)
   #rule()

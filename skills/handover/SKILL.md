@@ -35,5 +35,5 @@ A handover has two readers. Write for both, in this order:
 5. Show the user the tl;dr and the list of open questions, and ask whether
    anything is missing before calling it done.
 
-Template: see `exercises/02-handover/HANDOVER.template.md` in the workshop repo,
+Template: see `exercises/03-handover/HANDOVER.template.md` in the workshop repo,
 or use the structure above.

@@ -10,7 +10,7 @@ a one-hour version for a theory group.
 | folder | what is in it |
 | --- | --- |
 | [`talk/`](talk/) | the slides: Typst source, `config.typ` for the audience, PDF |
-| [`exercises/`](exercises/) | three hands-on blocks: a plotting skill, a handover, a knowledge-base discussion |
+| [`exercises/`](exercises/) | three hands-on blocks, in the order they run: a plotting skill, a knowledge-base discussion, a handover |
 | [`skills/`](skills/) | skills I use and mention, ready to install |
 | [`templates/`](templates/) | a starter `CLAUDE.md` for a lab project, my real ones, and a starter repo for a group's skills |
 | [`resources.md`](resources.md) | every link and source the slides use |
@@ -23,24 +23,26 @@ the next student in the group, and for you in six months. So the workshop is as 
 about where a group keeps its knowledge (wiki, git, skills) as about agents.
 
 Every block opens with a divider slide (its number, its topic, how it ends) and is a
-short talk that ends either in a discussion or in your own agent. What the room says is
+short talk that ends either in a discussion or in your own agent. Before each hands-on
+I show the tool on my laptop first: the Claude app at the end of block 01, Claude Code
+before the plotting skill, a handover before the swap. What the room says is
 collected on a whiteboard if there is one, otherwise out loud into a shared note.
 
 | # | block | min | ends with |
 | --- | --- | --- | --- |
-| 00 | who is in the room, the one idea | 10 | a round: what you use it for, where you are uncomfortable |
-| 01 | agents: chat or agent, head and body, my setup, open models, the context window, tokens | 17 | a look at `/context`; a game (if there is time): how many questions until it is wrong in your field? |
+| 00 | who is in the room, the one idea | 10 | a round: what you use it for, where you are uncomfortable (8 min) |
+| 01 | agents: chat or agent, head and body, my setup, open models, the context window, tokens | 17 | a tour of the Claude app on my laptop; a game (if there is time): how many questions until it is wrong in your field? |
 | 02 | extending it: CLAUDE.md, skills, connectors, eLabFTW | 11 | your lab notebook as a connector |
-| 03 | **your turn: a plotting skill** | 24 | [`exercises/01-plot-skill`](exercises/01-plot-skill) |
+| 03 | **your turn: a plotting skill** | 24 | Claude Code on my laptop, then [`exercises/01-plot-skill`](exercises/01-plot-skill) in pairs (18 min) |
 | | break | 10 | still building? keep going |
-| 04 | **where does what live**: four kinds of documentation, wiki, git, a home for skills | 22 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base): where your stuff lives, mapped together |
-| 05 | memory and handover | 14 | [`exercises/02-handover`](exercises/02-handover) |
-| 06 | agents at the instrument | 5 | a short discussion |
-| 07 | where it goes wrong | 7 | one rule each |
+| 04 | **where does what live**: four kinds of documentation, wiki, git, a home for skills | 22 | [`exercises/02-knowledge-base`](exercises/02-knowledge-base): where your stuff lives, mapped together (8 min) |
+| 05 | memory and handover | 14 | a handover on my laptop, then [`exercises/03-handover`](exercises/03-handover) (7 min) |
+| 06 | agents at the instrument | 5 | a short discussion (3 min) |
+| 07 | where it goes wrong | 7 | one rule each (4 min) |
 
 For 90 minutes, set `short: true` and `pause: none` in `talk/config.typ`: no break, and
-it drops the game, the `/context` look, the artifact stretch and a few slides; the
-speaker notes say which blocks to shorten.
+it drops the game, the artifact stretch and a few slides, and the task slides switch to
+their 90-minute lengths.
 
 ## What you need
 
@@ -71,7 +73,9 @@ layout, the exercises, the synthetic data, the new skills, and this README.
 
 My contribution was a braindump, my last workshop, a colleague's deck, a podcast
 transcript, a keynote slide with two cartoon heads, my journals and prompts from
-the last three months, and several rounds of "no, not like that". The `journal` and `wiki` skills are mine, from before.
+the last three months, my own `CLAUDE.md` files and skills, a review of the slides by
+our team lead, and several rounds of "no, not like that". The `journal` and `wiki`
+skills are mine, from before.
 
 The talk argues that you should be able to check what an agent produced, so the
 sources, the prompts' results and the history are all here. Check them.

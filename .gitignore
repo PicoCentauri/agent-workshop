@@ -5,7 +5,7 @@ exercises/**/__pycache__/
 skills/**/__pycache__/
 **/.venv/
 HANDOVER.md
-!exercises/02-handover/HANDOVER.template.md
+!exercises/03-handover/HANDOVER.template.md
 
 # typst
 *.typst-cache/

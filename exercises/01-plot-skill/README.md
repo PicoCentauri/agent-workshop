@@ -1,6 +1,6 @@
 # 01: a plotting skill
 
-25 minutes, in pairs. At least one working agent per pair.
+18 minutes, in pairs. At least one working agent per pair.
 
 > **Make one good figure from a raw file. Then teach your agent to make it again.**
 
