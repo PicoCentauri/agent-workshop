@@ -53,6 +53,8 @@ this field moves monthly, so check again before you rely on any of it.
   `/compact`, `/context`, subagents, CLAUDE.md vs. skills): https://code.claude.com/docs/en/costs
 - Context Rot: How Increasing Input Tokens Impacts LLM Performance, K. Hong, A. Troynikov,
   J. Huber, Chroma (July 2025): https://www.trychroma.com/research/context-rot
+- Usage limits on the Team plan (a five-hour session window and a weekly cap, per member):
+  https://support.claude.com/en/articles/9267304
 - Ollama's context length and how it depends on GPU memory: https://docs.ollama.com/context-length
 - OpenSpec, spec-driven development for coding agents: https://github.com/Fission-AI/OpenSpec
 - The three levels of CLAUDE.md, with my real files: [`templates/claude-md`](templates/claude-md)

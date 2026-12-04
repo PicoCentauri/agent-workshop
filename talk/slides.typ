@@ -357,10 +357,33 @@
   #note[the rest of this workshop is how to fill the window well: CLAUDE.md, skills, connectors, handovers.]
 ]
 
+#slide(section: "01. the currency is tokens")[
+  #v(0.1cm)
+  #b([you are not billed per question, you are billed per token],
+    sub: [and every turn re-sends the conversation: a long session costs more per message than a short one], size: 13pt)
+  #b([two limits, not one, and they are yours],
+    sub: [a rolling five-hour window, and a weekly cap on top. per person, not shared with the group], size: 13pt)
+  #b([the window opens with your first message, not at midnight],
+    sub: [so i say #text(fill: accent)["good morning claude"] when i sit down. the clock starts on my terms, not mid-afternoon], size: 13pt)
+  #v(0.2cm)
+  #block(fill: panel, inset: (x: 13pt, y: 10pt), radius: 2pt, width: 100%)[
+    #set text(size: 11pt)
+    #grid(columns: (1fr, 10.5em), row-gutter: 0.5em,
+      [a question with no files attached], text(fill: muted)[rounding error],
+      [a plot from one data file, with a skill], text(fill: muted)[a few percent],
+      [a focused code change, with tests], text(fill: muted)[a few percent],
+      [a day of analysis and a write-up], text(fill: muted)[most of a window],
+      [an overnight autonomous loop], text(fill: muted)[several windows],
+    )
+  ]
+  #v(0.15cm)
+  #text(size: 10.5pt, fill: muted)[orders of magnitude, from my own use. in claude code, /usage shows yours: the real numbers move.]
+]
+
 #opt[
   #task(
     "01. look inside — 3 minutes",
-    [> in claude code, type /context.\
+    [> in claude code, type /context, then /usage.\
      #h(1.05em) in the app: start a new chat more often than you think.],
     b([what takes the space before you have typed anything?], sub: [system prompt, tools, connectors, your CLAUDE.md], size: 14pt),
     b([how full is it after an hour of work?], sub: [open a session you used today and look again], size: 14pt),

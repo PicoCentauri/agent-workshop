@@ -29,7 +29,7 @@ collected on a whiteboard if there is one, otherwise out loud into a shared note
 | # | block | min | ends with |
 | --- | --- | --- | --- |
 | 00 | who is in the room, the one idea | 10 | a round: what you use it for, where you are uncomfortable |
-| 01 | agents: chat vs. agent, head and body, my setup, open models, the context window | 17 | a look at `/context`; a game (if there is time): how many questions until it is wrong in your field? |
+| 01 | agents: chat vs. agent, head and body, my setup, open models, the context window, tokens | 17 | a look at `/context`; a game (if there is time): how many questions until it is wrong in your field? |
 | 02 | extending it: CLAUDE.md, skills, connectors, eLabFTW | 11 | |
 | 03 | **your turn: a plotting skill** | 24 | [`exercises/01-plot-skill`](exercises/01-plot-skill) |
 | | break | 10 | still building? keep going |
