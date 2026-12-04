@@ -1,20 +1,20 @@
 # 03: where does your stuff live?
 
-10 minutes, the whole room, one flipchart.
+10 minutes, the whole room. On a whiteboard if there is one, otherwise out loud, with
+one person typing into a shared note on the projector.
 
-> **One sticky note per thing you own: a script, a protocol, a calibration file, a trick.**
+> **Name the things you own: a script, a protocol, a calibration file, a trick.**
 
 ## Steps
 
-1. Draw the four kinds of documentation as a 2×2 on the flipchart (below). Leave room
-   next to it for "my head", "my desktop", "a USB stick".
-2. Everyone writes sticky notes for things they own and puts each where it lives
-   **now**.
-3. Together: move each note to where it **should** live. Kind (tutorial, how-to,
+1. Write the four kinds of documentation as headings (below), and next to them
+   "my head", "my desktop", "a USB stick".
+2. Everyone names things they own and where each lives **now**.
+3. Together: move each to where it **should** live. Kind (tutorial, how-to,
    reference, explanation) and audience (personal, group, public).
 4. Pick **one** to fix this month: one place, one format, one person who checks.
 
-Afterwards, photograph the flipchart and let an agent turn it into a draft
+Afterwards, give the note (or a photo of the board) to an agent and let it draft a
 "where things live" page for your group wiki. Review the draft before it goes up.
 
 ## The four kinds

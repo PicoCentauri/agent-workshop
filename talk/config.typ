@@ -15,6 +15,9 @@
   // the 90-minute version: drops every slide wrapped in opt[...]
   short:   false,
 
+  // a break after block 03, in minutes. none: no break slide (the 90-minute version)
+  pause:   10,
+
   // case-study slides in cases/, switch off what does not fit the room
   cases: (
     sim_loop:    true,   // my simulation loop: the easy version of experiment control

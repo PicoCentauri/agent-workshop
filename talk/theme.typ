@@ -23,9 +23,8 @@
         align(left)[#cfg.footer],
         align(right)[
           #let n = counter(page).get().at(0)
-          #let m = counter(page).final().at(0)
           #let pad(k) = if k < 10 { "0" + str(k) } else { str(k) }
-          #pad(n)/#pad(m)
+          #pad(n)
         ],
       )
     },
@@ -131,6 +130,45 @@
       v(0.2cm)
       note(ends, size: 12pt)
     }
+  ]
+}
+
+// ── a section divider: the number, the topic, how it ends ────────────
+// `blocks` is the list of all block numbers, for the small progress row.
+
+#let divider(num, title, sub: none, ends: none, blocks: ()) = {
+  pagebreak(weak: true)
+  v(2.3cm)
+  text(size: 40pt, fill: accent, weight: "bold")[#num.]
+  v(0.1cm)
+  text(size: 26pt)[#title]
+  if sub != none {
+    v(0.25cm)
+    text(size: 13pt, fill: muted)[#sub]
+  }
+  if ends != none {
+    v(0.6cm)
+    text(size: 12pt, fill: muted)[#text(fill: accent)[ends:] #ends]
+  }
+  place(bottom + left, dy: -0.2cm, {
+    set text(size: 11pt)
+    for k in blocks {
+      if k == num { text(fill: accent)[#k] } else { text(fill: dim)[#k] }
+      h(1.1em)
+    }
+  })
+}
+
+// a break, if the room gets one
+#let pause(minutes, body) = {
+  pagebreak(weak: true)
+  v(3.0cm)
+  align(center)[
+    #text(size: 34pt, fill: accent)[break]
+    #v(0.3cm)
+    #text(size: 16pt)[#minutes minutes]
+    #v(0.6cm)
+    #text(size: 13pt, fill: muted)[#body]
   ]
 }
 

@@ -84,7 +84,7 @@
 
 #task(
   "00. who is in the room — 10 minutes",
-  [> one sticky note per question. one line each.],
+  [> one line per question. we collect them, on the board or out loud.],
   b([what are you clauding?], sub: [the thing you actually used it for this week], size: 14pt),
   b([where are you uncomfortable?], sub: [what you would not let it touch, or would not tell it], size: 14pt),
   b([what do you want to learn today?], size: 14pt),
@@ -92,6 +92,9 @@
 )
 
 // ══ 01. agents ══════════════════════════════════════════════════════
+
+#divider("01", [agents], sub: [chat or agent, head and body, open models, the context window], ends: [a look inside your own agent], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+
 
 #slide(section: "01. chat or agent")[
   #v(0.3cm)
@@ -395,11 +398,14 @@
     b([pick your niche], sub: [your material, your technique, your instrument], size: 14pt),
     b([push], sub: [ask for numbers, references, the why behind the why], size: 14pt),
     b([stop at the first wrong statement], sub: [note the count, and how confident it sounded], size: 14pt),
-    ends: [tally on the flipchart. the interesting number is not the average.],
+    ends: [we collect the counts. the interesting number is not the average.],
   )
 ]
 
 // ══ 02. extending your agent ═════════════════════════════════════════
+
+#divider("02", [extending it], sub: [CLAUDE.md, skills, connectors, the lab notebook], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+
 
 #slide(section: "02. four ways to extend it")[
   #v(0.3cm)
@@ -516,6 +522,9 @@
 
 // ══ 03. your turn: a plotting skill ═══════════════════════════════════
 
+#divider("03", [your turn: a plotting skill], sub: [the conversation you keep having with your prof, written down once], ends: [hands-on in pairs, 22 minutes], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+
+
 #slide(section: "03. a conversation you know")[
   #set text(size: 14pt)
   #v(0.2cm)
@@ -595,7 +604,14 @@
   )
 ]
 
+#if cfg.pause != none {
+  pause(cfg.pause)[still building your skill? keep going. everyone else: coffee.]
+}
+
 // ══ 04. where does what live ══════════════════════════════════════════
+
+#divider("04", [where does what live], sub: [four kinds of documentation, wikis, git, a home for the group's skills], ends: [we map where your stuff lives, together], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+
 
 #slide(section: "04. the question you asked me")[
   #v(0.9cm)
@@ -768,15 +784,18 @@
 
 #task(
   "04. where does your stuff live — 10 minutes",
-  [> one sticky note per thing you own:\
+  [> name the things you own:\
    #h(1.05em) a script, a protocol, a calibration file, a trick.],
-  b([put it where it lives now], sub: [the 2×2 on the flipchart, or next to it: "my head", "my desktop", "a usb stick"], size: 14pt),
+  b([put it where it lives now], sub: [the wiki, a repo, eLabFTW, zotero. or "my head", "my desktop", "a usb stick"], size: 14pt),
   b([then move it to where it should live], sub: [tutorial, how-to, reference, explanation. personal, group, public], size: 14pt),
   b([pick one to fix this month], size: 14pt),
-  ends: [the photo plus one agent pass becomes a draft "where things live" page for your wiki.],
+  ends: [we collect it on the board or in a shared note. one agent pass turns that into a draft "where things live" page for your wiki.],
 )
 
 // ══ 05. memory and handover ═══════════════════════════════════════════
+
+#divider("05", [memory and handover], sub: [before, during, after: the journal and the handover], ends: [swap handovers with your neighbour], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+
 
 #slide(section: "05. context is king, for you")[
   #v(1.1cm)
@@ -888,6 +907,9 @@
 
 // ══ 06. agents at the instrument ══════════════════════════════════════
 
+#divider("06", [agents at the instrument], sub: [from the compute cluster to the lab bench], ends: [a short discussion], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+
+
 #if cfg.cases.sim_loop { include "cases/sim_loop.typ" }
 
 #slide(section: "06. a ladder for the lab")[
@@ -929,6 +951,9 @@
 
 // ══ 07. close ═════════════════════════════════════════════════════════
 
+#divider("07", [where it goes wrong], sub: [my proposal, the risks in a lab, one rule each], ends: [one rule each], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+
+
 #if cfg.cases.proposal { include "cases/proposal.typ" }
 
 #if cfg.cases.near_misses { include "cases/near_misses.typ" }
@@ -949,8 +974,8 @@
 
 #task(
   "07. one rule each — 5 minutes",
-  [> back to the flipchart from the start. what moved?],
-  b([one rule you will follow from tomorrow], sub: [a sticky note. it is your first CLAUDE.md line], size: 14pt),
+  [> back to what we collected at the start. what moved?],
+  b([one rule you will follow from tomorrow], sub: [say it out loud. it is your first CLAUDE.md line], size: 14pt),
   b([what did we not answer?], sub: [that is the next workshop], size: 14pt),
   ends: [slides, exercises and skills: #cfg.repo],
 )

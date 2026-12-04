@@ -6,14 +6,14 @@ typst compile slides.typ          # -> slides.pdf
 
 | file | what |
 | --- | --- |
-| `config.typ` | everything audience-specific: title, team, date, repo, `short`, which case studies |
-| `theme.typ` | the look: colours, `slide`, `b`, `excerpt`, `prompt`, `task`, `dialogue`, ... |
+| `config.typ` | everything audience-specific: title, team, date, repo, `short`, the break, which case studies |
+| `theme.typ` | the look: colours, `slide`, `b`, `excerpt`, `prompt`, `task`, `divider`, `pause`, `dialogue`, ... |
 | `slides.typ` | the deck, in blocks 00–07 |
 | `cases/` | swappable case-study slides (my simulation loop, my proposal, three near-misses) |
 | `img/` | the meme, and da vinci's vitruvian man (public domain, via wikimedia commons) |
 
 `short: true` in `config.typ` removes every slide wrapped in `opt[...]` for the
-90-minute version. A case study is switched off with `cases: (sim_loop: false, ...)`.
+90-minute version; set `pause: none` there too, or the break slide stays. A case study is switched off with `cases: (sim_loop: false, ...)`.
 
 To add an audience-specific example, put it in `cases/<name>.typ` (start the file
 with `#import "../theme.typ": *`), add a switch to `config.typ`, and include it in
