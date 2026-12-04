@@ -160,6 +160,18 @@
 }
 
 // a break, if the room gets one
+// a keynote-style demo slide: one word in the middle, what is being shown underneath
+#let demo(what) = {
+  pagebreak(weak: true)
+  v(1fr)
+  align(center)[
+    #text(size: 72pt, fill: accent, weight: "bold")[demo]
+    #v(0.2cm)
+    #text(size: 15pt, fill: muted)[#what]
+  ]
+  v(1fr)
+}
+
 #let pause(minutes, body) = {
   pagebreak(weak: true)
   v(3.0cm)

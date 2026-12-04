@@ -404,16 +404,7 @@
   #text(size: 10.5pt, fill: muted)[orders of magnitude, from my own use. in claude code, /usage shows yours: the real numbers move.]
 ]
 
-#task(
-  "01. on my laptop: the app — " + mins(4, 3) + " minutes",
-  [> the same folder of raw files, now in the claude app:\
-   #h(1.05em) what is in here? plot the cv.],
-  b([a chat, then a project], sub: [i upload the file and ask. a project keeps files and instructions for the next chat], size: 13.5pt),
-  b([settings: connectors and skills], sub: [where you switch on e-conversion and elabftw, and where your skill goes in block 03], size: 13.5pt),
-  b([an artifact], sub: [the plot as a page you can hover], size: 13.5pt),
-  b([settings: usage], sub: [how much of your five hours and your week is gone], size: 13.5pt),
-  ends: [new topic, new chat. the window fills faster than you think.],
-)
+#demo[the claude app, on my laptop]
 
 #opt[
   #task(

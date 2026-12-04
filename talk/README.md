@@ -7,7 +7,7 @@ typst compile slides.typ          # -> slides.pdf
 | file | what |
 | --- | --- |
 | `config.typ` | everything audience-specific: title, team, date, repo, `short`, the break, which case studies |
-| `theme.typ` | the look: colours, `slide`, `b`, `excerpt`, `prompt`, `task`, `divider`, `pause`, `dialogue`, ... |
+| `theme.typ` | the look: colours, `slide`, `b`, `excerpt`, `prompt`, `task`, `divider`, `pause`, `demo`, `dialogue`, ... |
 | `slides.typ` | the deck, in blocks 00–07 |
 | `cases/` | swappable case-study slides (my simulation loop, my proposal, three near-misses) |
 | `img/` | two memes, the github and gitlab marks (simple icons, CC0), and da vinci's vitruvian man (public domain, via wikimedia commons) |
