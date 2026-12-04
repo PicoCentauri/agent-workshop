@@ -200,16 +200,16 @@
     columns: (1fr, 1fr),
     gutter: 1.0cm,
     {
-      text(size: 15pt, fill: accent)[open bodies]
-      v(0.5em)
-      b([opencode], sub: [any provider, any local model], size: 12.5pt)
-      b([pi], sub: [minimal on purpose: four tools, a tiny system prompt], size: 12.5pt)
-    },
-    {
       text(size: 15pt, fill: accent)[open-weight heads]
       v(0.5em)
       b([deepseek v4.x · glm-5.3 · qwen · kimi], sub: [mostly from china, mostly very good], size: 12.5pt)
       b([ollama · lm studio · vllm], sub: [on a laptop, a workstation, a university gpu], size: 12.5pt)
+    },
+    {
+      text(size: 15pt, fill: accent)[open bodies]
+      v(0.5em)
+      b([opencode], sub: [any provider, any local model], size: 12.5pt)
+      b([pi], sub: [minimal on purpose: four tools, a tiny system prompt], size: 12.5pt)
     },
   )
   #v(0.2cm)
