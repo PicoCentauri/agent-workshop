@@ -27,16 +27,16 @@ Every block is a short talk that ends either on the flipchart or in your own age
 | # | block | min | ends with |
 | --- | --- | --- | --- |
 | 00 | who is in the room, the one idea | 10 | sticky notes: what you use it for, where you are uncomfortable |
-| 01 | agents: chat vs. agent, head and body, my setup, open models | 15 | a game: how many questions until it is wrong in your field? |
+| 01 | agents: chat vs. agent, head and body, my setup, open models, the context window | 20 | a look at `/context`; a game: how many questions until it is wrong in your field? |
 | 02 | extending it: CLAUDE.md, skills, connectors, eLabFTW | 12 | |
 | 03 | **your turn: a plotting skill** | 25 | [`exercises/01-plot-skill`](exercises/01-plot-skill) |
-| 04 | **where does what live**: four kinds of documentation, wiki, git, a home for skills | 28 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base): the flipchart map |
+| 04 | **where does what live**: four kinds of documentation, wiki, git, a home for skills | 25 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base): the flipchart map |
 | 05 | memory and handover | 15 | [`exercises/02-handover`](exercises/02-handover) |
-| 06 | agents at the instrument | 7 | a short discussion |
-| 07 | where it goes wrong, one rule each | 8 | |
+| 06 | agents at the instrument | 6 | a short discussion |
+| 07 | where it goes wrong, one rule each | 7 | |
 
 For 90 minutes, set `short: true` in `talk/config.typ`: it drops the game, the
-artifact stretch and a few slides, and the speaker notes say which blocks to shorten.
+`/context` look, the artifact stretch and a few slides, and the speaker notes say which blocks to shorten.
 
 ## What you need
 

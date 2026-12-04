@@ -46,6 +46,14 @@ this field moves monthly, so check again before you rely on any of it.
 
 ## working with context
 
+- Context window sizes on the paid plans, per model (chat, Claude Code, Cowork):
+  https://support.claude.com/en/articles/8606394
+- Claude Code's context window and auto-compaction (the 400k default, `/autocompact`):
+  https://code.claude.com/docs/en/model-config ; keeping context small (`/clear`,
+  `/compact`, `/context`, subagents, CLAUDE.md vs. skills): https://code.claude.com/docs/en/costs
+- Context Rot: How Increasing Input Tokens Impacts LLM Performance, K. Hong, A. Troynikov,
+  J. Huber, Chroma (July 2025): https://www.trychroma.com/research/context-rot
+- Ollama's context length and how it depends on GPU memory: https://docs.ollama.com/context-length
 - OpenSpec, spec-driven development for coding agents: https://github.com/Fission-AI/OpenSpec
 - The three levels of CLAUDE.md, with my real files: [`templates/claude-md`](templates/claude-md)
 - More skills to read and adapt: https://github.com/anthropics/skills (in Claude Code:

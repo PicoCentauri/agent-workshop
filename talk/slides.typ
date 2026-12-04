@@ -54,7 +54,7 @@
   #grid(
     columns: (2.4em, 1fr),
     row-gutter: 0.78em,
-    text(fill: accent)[01.], [agents: chat or agent, head and body, my setup],
+    text(fill: accent)[01.], [agents: chat or agent, head and body, the context window],
     text(fill: accent)[02.], [extending it: CLAUDE.md, skills, connectors],
     text(fill: accent)[03.], [your turn: a plotting skill],
     text(fill: accent)[04.], [where does what live: wiki, git, skills #text(fill: muted)[— your question]],
@@ -285,6 +285,41 @@
 ]
 ]
 
+#slide(section: "01. how much fits in its head")[
+  #v(0.1cm)
+  #table-panel(
+    keyw: 17.5em, size: 12pt,
+    text(fill: muted)[head], text(fill: muted)[context window, in tokens],
+    [claude opus/sonnet/haiku 5.5], [1M #text(fill: muted)[— in the app and in claude code]],
+    [claude code, by default], [compacts near 400k #text(fill: muted)[— summarises, keeps going]],
+    [deepseek v4.1 flash, glm-5.3], [1M, on paper],
+    [the same, on your own gpu], [what the memory allows #text(fill: muted)[— ollama often starts at 4k to 32k]],
+  )
+  #v(0.45cm)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 0.8cm,
+    b([1 token ≈ 3/4 of a word], sub: [a paper ≈ 10k. a thesis ≈ 100k. 1M ≈ ten theses], size: 13pt),
+    b([numbers are expensive], sub: [the cv file from the exercise, 175 kb: some 50--70k tokens, for one curve], size: 13pt),
+  )
+  #v(0.15cm)
+  #note[choosing a head: the size is rarely the limit any more. how well it uses a long window is.\
+  and on your own hardware, the memory.]
+]
+
+#slide(section: "01. a full head is not a clear head")[
+  #v(0.5cm)
+  #align(center)[
+    #big[it gets worse long before it is full]
+  ]
+  #v(0.6cm)
+  #b([the same question, two prompts], sub: [the 300 tokens that matter, or the whole 113k-token history: all 18 models tested did better on the short one], size: 13.5pt)
+  #b([the almost-right paragraph hurts most], sub: [distractors cost more the longer the input. the old version of the script, last month's calibration], size: 13.5pt)
+  #b([compaction is a summary you did not write], sub: [it keeps going, and forgets what it judged unimportant. you decide better what matters], size: 13.5pt)
+  #v(0.2cm)
+  #note(size: 9.5pt)[hong, troynikov, huber, "context rot", chroma, jul 2025. older models, same direction since.]
+]
+
 #slide(section: "01. curated beats more")[
   #v(0.5cm)
   #align(center)[
@@ -295,10 +330,39 @@
   #v(0.6cm)
   #b([the same holds for context], sub: [200 pages of pdf in the chat: it reads all of it and weighs none of it], size: 14pt)
   #b([one page of what matters beats the whole folder], sub: [what is ground truth, what it must not touch, how we do things here], size: 14pt)
-  #v(0.3cm)
-  #rule()
-  #v(0.3cm)
-  #note[how to give it better context in practice: CLAUDE.md, skills, connectors, handovers.\ that is most of the rest of this workshop.]
+]
+
+#slide(section: "01. what fills it, and what to do")[
+  #v(0.1cm)
+  #block(fill: panel, inset: (x: 13pt, y: 11pt), radius: 2pt, width: 100%)[
+    #set text(size: 11pt)
+    #grid(
+      columns: (9.5em, 1fr, 1.25fr),
+      row-gutter: 0.75em,
+      column-gutter: 0.8em,
+      text(fill: muted)[you], text(fill: muted)[what fills the window], text(fill: muted)[do this],
+      text(fill: accent)[read papers], [every page of every pdf], [give it the section, not the folder],
+      text(fill: accent)[analyse data], [the raw numbers, if you paste them], [let it run code on the file. it reads ten lines, not ten thousand],
+      text(fill: accent)[code with tests], [test output, logs, every file it opens], [one task per session, a fresh one for the next. let a subagent run the tests and report back],
+      text(fill: accent)[work all day], [everything so far, then a lossy summary], [before it compacts: the journal or a handover. start fresh from that],
+      text(fill: accent)[the group wiki], [whatever it finds, old pages included], [short pages, a one-line index. block 04],
+    )
+  ]
+  #v(0.35cm)
+  #b([always on: CLAUDE.md, skill descriptions, connector tools], sub: [paid on every turn. keep CLAUDE.md short, put the long how-to in a skill: it loads only when needed], size: 13pt)
+  #v(0.05cm)
+  #note[the rest of this workshop is how to fill the window well: CLAUDE.md, skills, connectors, handovers.]
+]
+
+#opt[
+  #task(
+    "01. look inside — 3 minutes",
+    [> in claude code, type /context.\
+     #h(1.05em) in the app: start a new chat more often than you think.],
+    b([what takes the space before you have typed anything?], sub: [system prompt, tools, connectors, your CLAUDE.md], size: 14pt),
+    b([how full is it after an hour of work?], sub: [open a session you used today and look again], size: 14pt),
+    ends: [the first line you would cut is your first CLAUDE.md edit.],
+  )
 ]
 
 #slide(section: "01. what it is")[
@@ -753,7 +817,7 @@
   #v(0.3cm)
   #rule()
   #v(0.3cm)
-  #note[the same habit three times: write it down. it reads faster than you can explain.]
+  #note[the same habit three times: write it down. it reads faster than you can explain,\ and it outlives the context window.]
 ]
 
 #slide(section: "05. your own agent: the journal")[
@@ -906,6 +970,7 @@
   #r([anthropic], [previewing the model hardware standard], [anthropic.com/news/model-hardware-standard-research-preview, 27 august 2026])
   #r([m. zechner], [what i learned building an opinionated and minimal coding agent], [mariozechner.at, november 2025 #h(0.5em)·#h(0.5em) the pi harness])
   #r([fission-ai], [openspec: spec-driven development for coding agents], [github.com/Fission-AI/OpenSpec])
+  #r([k. hong, a. troynikov, j. huber (chroma)], [context rot: how increasing input tokens impacts llm performance], [trychroma.com/research/context-rot, july 2025])
   #r([google android], [android bench 2.0 · artificial analysis], [developer.android.com/bench #h(0.5em)·#h(0.5em) artificialanalysis.ai])
   #r([t. pritlove, r. stockmann et al.], [freakshow fs315 "handtaschenwaldi"], [freakshow.fm, 25 november 2026, chapter "ai coding performance" (german)])
   #v(0.1cm)
