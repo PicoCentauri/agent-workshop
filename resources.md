@@ -34,6 +34,9 @@ this field moves monthly, so check again before you rely on any of it.
   the Divio documentation system by Daniele Procida, https://documentation.divio.com,
   continued as Diátaxis, https://diataxis.fr
 - Git basics: https://github.com/git-guides
+- My HPC tools, a script and the skill that drives it in one repo:
+  https://github.com/PicoCentauri/hpc-tools
+- Zotero as context for an agent (MCP server): https://github.com/54yyyu/zotero-mcp
 - TUM's GitLab at the LRZ: https://gitlab.lrz.de
 - The GitHub and GitLab marks on the slides: Simple Icons (CC0), https://simpleicons.org;
   the trademarks belong to GitHub and GitLab

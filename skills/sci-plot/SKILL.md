@@ -29,8 +29,8 @@ Files next to this one:
 - Axis labels: `quantity / unit`, symbols in italics where conventional
   (`$E$ / V vs Ag/AgCl`, `$I$ / µA`, `2θ / °`, `$Z'$ / Ω`). Always state the
   reference electrode for potentials.
-- Colours: Okabe-Ito only (the style's default cycle). Never red next to green.
-  For an ordered series (scan rate, temperature) use one sequential colormap
+- Colours: Okabe-Ito for categories (the style's default cycle). Never red next to green.
+  Colours with a meaning (reference, sample, control) follow the rule below. For an ordered series (scan rate, temperature) use one sequential colormap
   (`viridis`/`cividis`) and say so in the legend or a colorbar.
 - Size: design at final size: `SINGLE` (3.35 in) or `DOUBLE` (7.0 in) wide. Fonts
   7–8 pt at that size. Never scale a figure afterwards.

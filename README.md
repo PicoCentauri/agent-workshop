@@ -29,14 +29,14 @@ collected on a whiteboard if there is one, otherwise out loud into a shared note
 | # | block | min | ends with |
 | --- | --- | --- | --- |
 | 00 | who is in the room, the one idea | 10 | a round: what you use it for, where you are uncomfortable |
-| 01 | agents: chat vs. agent, head and body, my setup, open models, the context window, tokens | 17 | a look at `/context`; a game (if there is time): how many questions until it is wrong in your field? |
-| 02 | extending it: CLAUDE.md, skills, connectors, eLabFTW | 11 | |
+| 01 | agents: chat or agent, head and body, my setup, open models, the context window, tokens | 17 | a look at `/context`; a game (if there is time): how many questions until it is wrong in your field? |
+| 02 | extending it: CLAUDE.md, skills, connectors, eLabFTW | 11 | your lab notebook as a connector |
 | 03 | **your turn: a plotting skill** | 24 | [`exercises/01-plot-skill`](exercises/01-plot-skill) |
 | | break | 10 | still building? keep going |
 | 04 | **where does what live**: four kinds of documentation, wiki, git, a home for skills | 22 | [`exercises/03-knowledge-base`](exercises/03-knowledge-base): where your stuff lives, mapped together |
 | 05 | memory and handover | 14 | [`exercises/02-handover`](exercises/02-handover) |
 | 06 | agents at the instrument | 5 | a short discussion |
-| 07 | where it goes wrong, one rule each | 7 | |
+| 07 | where it goes wrong | 7 | one rule each |
 
 For 90 minutes, set `short: true` and `pause: none` in `talk/config.typ`: no break, and
 it drops the game, the `/context` look, the artifact stretch and a few slides; the
@@ -78,5 +78,5 @@ sources, the prompts' results and the history are all here. Check them.
 
 ## Licence
 
-Do what you like with the text, code and data. The meme in `talk/img/` is not
+Do what you like with the text, code and data. The two memes in `talk/img/` are not
 mine to license.

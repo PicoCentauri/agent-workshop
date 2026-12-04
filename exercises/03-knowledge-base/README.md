@@ -31,7 +31,7 @@ Procida, now [Diátaxis](https://diataxis.fr).
 
 Two things that are **not** documentation:
 
-- **the journal / lab notebook**: a raw log for you and your agent. Keep it out of the
+- **the journal**: a raw log for you and your agent. Keep it out of the
   shared wiki; share the distilled version.
 - **raw data**: eLabFTW or institutional storage; NOMAD or Zenodo when you publish.
   Not in git.

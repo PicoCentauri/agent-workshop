@@ -54,7 +54,7 @@
   #grid(
     columns: (2.4em, 1fr),
     row-gutter: 0.78em,
-    text(fill: accent)[01.], [agents: chat or agent, head and body, the context window],
+    text(fill: accent)[01.], [agents: chat or agent, head and body, the context window, tokens],
     text(fill: accent)[02.], [extending it: CLAUDE.md, skills, connectors],
     text(fill: accent)[03.], [your turn: a plotting skill],
     text(fill: accent)[04.], [where does what live: wiki, git, skills #text(fill: muted)[— your question]],
@@ -93,7 +93,7 @@
 
 // ══ 01. agents ══════════════════════════════════════════════════════
 
-#divider("01", [agents], sub: [chat or agent, head and body, open models, the context window], ends: [a look inside your own agent], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+#divider("01", [agents], sub: [chat or agent, head and body, open models, the context window, tokens], ends: [a look inside your own agent], blocks: ("01", "02", "03", "04", "05", "06", "07"))
 
 
 #slide(section: "01. chat or agent")[
@@ -237,7 +237,7 @@
       text(fill: muted)[model], text(fill: muted)[pass], text(fill: muted)[completion], text(fill: muted)[cost],
       [claude sonnet 5.5], [40 %], [81 %], [\$1,575],
       [claude opus 5.5], [37 %], [86 %], [\$1,150],
-      text(fill: accent)[deepseek v4.1 flash], text(fill: accent)[17 %], text(fill: accent)[71 %], text(fill: accent)[\$10],
+      text(fill: accent)[deepseek v4.1 flash], text(fill: accent)[17 %], text(fill: accent)[71 %], text(fill: accent)[\$9.90],
     )
   ]
   #v(0.35cm)
@@ -279,10 +279,8 @@
   #v(0.45cm)
   #b([same model name, different model],
     sub: [in atlas, our e-conversion assistant, the cheapest openrouter provider (fp4) silently dropped tool-call arguments. we now route by quantization], size: 13pt)
-  #opt[
-    #b([could e-conversion host a head for all of us?],
-      sub: [one model on our own hardware, behind whatever body you like. something to discuss, not a promise], size: 13pt)
-  ]
+  #b([could e-conversion host a head for all of us?],
+    sub: [one model on our own hardware, behind whatever body you like. something to discuss, not a promise], size: 13pt)
   #v(0.2cm)
   #note[benchmarks tell half the story. the other half is your own task: try it on that.]
 ]
@@ -362,8 +360,8 @@
   #b([you are not billed per question, you are billed per token],
     sub: [and every turn re-sends the conversation: a long session costs more per message than a short one], size: 13pt)
   #b([two limits, not one, and they are yours],
-    sub: [a rolling five-hour window, and a weekly cap on top. per person, not shared with the group], size: 13pt)
-  #b([the window opens with your first message, not at midnight],
+    sub: [a five-hour session limit, and a weekly cap on top. per person, not shared with the group], size: 13pt)
+  #b([the five hours start with your first message, not at midnight],
     sub: [so i say #text(fill: accent)["good morning claude"] when i sit down. the clock starts on my terms, not mid-afternoon], size: 13pt)
   #v(0.2cm)
   #block(fill: panel, inset: (x: 13pt, y: 10pt), radius: 2pt, width: 100%)[
@@ -372,8 +370,8 @@
       [a question with no files attached], text(fill: muted)[rounding error],
       [a plot from one data file, with a skill], text(fill: muted)[a few percent],
       [a focused code change, with tests], text(fill: muted)[a few percent],
-      [a day of analysis and a write-up], text(fill: muted)[most of a window],
-      [an overnight autonomous loop], text(fill: muted)[several windows],
+      [a day of analysis and a write-up], text(fill: muted)[most of a session],
+      [an overnight autonomous loop], text(fill: muted)[several sessions],
     )
   ]
   #v(0.15cm)
@@ -427,7 +425,7 @@
 
 // ══ 02. extending your agent ═════════════════════════════════════════
 
-#divider("02", [extending it], sub: [CLAUDE.md, skills, connectors, the lab notebook], blocks: ("01", "02", "03", "04", "05", "06", "07"))
+#divider("02", [extending it], sub: [CLAUDE.md, skills, connectors, the lab notebook], ends: [your lab notebook as a connector], blocks: ("01", "02", "03", "04", "05", "06", "07"))
 
 
 #slide(section: "02. four ways to extend it")[
@@ -436,7 +434,7 @@
     keyw: 8.5em, size: 13pt,
     text(fill: accent)[CLAUDE.md], [what it knows when it starts. always loaded],
     text(fill: accent)[skill], [a recipe with a name and a trigger. loaded when relevant],
-    text(fill: accent)[mcp server], [a new sense: tools it did not have],
+    text(fill: accent)[connector], [mcp server: a new sense, tools it did not have],
     text(fill: accent)[artifact], [a page instead of a file. for people, not for the agent],
   )
   #v(0.6cm)
@@ -502,7 +500,7 @@
   #v(0.15cm)
   #table-panel(
     keyw: 7.6em, size: 11.5pt,
-    text(fill: accent)[/journal], [end of session: a dated lab-notebook entry the next session reads first],
+    text(fill: accent)[/journal], [end of session: a dated journal entry the next session reads first],
     text(fill: accent)[/wiki], [reads our group pages on collab. writes only after i approve the diff],
     text(fill: accent)[/hpc], [slurm: submit, status, sync, fetch #text(size: 9.5pt, fill: muted)[— github.com/PicoCentauri/hpc-tools]],
     text(fill: accent)[zotero], [my library as context. it cites what i have actually read],
@@ -527,7 +525,7 @@
   #prompt([> find last month's impedance runs on sample b7, plot them in our style,\
    #h(1.05em) attach the figure to the experiment, and tell me what you changed.], size: 12.5pt)
   #v(0.25cm)
-  #note[the plot part you will build in block 04.]
+  #note[the plot part you will build in block 03.]
 ]
 
 #opt[
@@ -689,9 +687,9 @@
       columns: (8.5em, 1fr, 1fr),
       row-gutter: 0.65em, column-gutter: 0.8em,
       text(fill: muted)[kind], text(fill: muted)[for people], text(fill: muted)[for the agent],
-      text(fill: accent)[reference], [papers in zotero, manuals, eLabFTW records], [connectors, the facts in CLAUDE.md],
       text(fill: accent)[tutorial], [the wiki: onboarding pages], text(fill: muted)[agents need no onboarding. students do],
       text(fill: accent)[how-to], [the wiki, the repo's readme], [skills: a how-to written for the agent],
+      text(fill: accent)[reference], [papers in zotero, manuals, eLabFTW records], [connectors, the facts in CLAUDE.md],
       text(fill: accent)[explanation], [the wiki, the thesis, decision records], [the handover, the "why" in CLAUDE.md],
     )
   ]
@@ -798,7 +796,7 @@
 
 #slide(section: "04. a home for the group's skills")[
   #v(0.25cm)
-  #b([one repo with the skills your group's agents use], sub: [on github or gitlab. everyone installs it once: #raw("/plugin marketplace add <group>/<repo>")], size: 13.5pt)
+  #b([one repo with the skills your group's agents use], sub: [on github or gitlab. everyone installs it once: #raw("/plugin install group-skills --marketplace <owner>/<repo>")], size: 13.5pt)
   #b([a tool and its skill belong together], sub: [my hpc-tools: the script and the skill that drives it, in one repo, versioned together], size: 13.5pt)
   #b([review a skill like code], sub: [it runs with your permissions, on your data], size: 13.5pt)
   #v(0.3cm)
@@ -886,7 +884,7 @@
     [what this is · where it stands · the one thing you must know · who to ask],
     v(0.2em),
     text(fill: accent)[\#\# for the agent #h(0.5em) #text(fill: muted)[as long as it needs to be]],
-    [goal · current state · decisions and why · what failed],
+    [goal · current state · decisions and why · dead ends],
     [file map · how to verify the main result · open questions],
   )
   #v(0.45cm)
@@ -964,7 +962,7 @@
 ]
 
 #task(
-  "06. your instruments — a discussion, 5 minutes",
+  "06. your instruments — 5 minutes",
   [> which of your instruments takes commands from a computer?],
   b([where could an agent run the next variation for you?], sub: [a temperature series, a potential sweep, an overnight repeat], size: 14pt),
   b([where should it only watch?], sub: [monitoring, logging into eLabFTW, flagging drift], size: 14pt),
