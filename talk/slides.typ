@@ -61,7 +61,7 @@
     text(fill: accent)[01.], [agents: chat or agent, head and body, the context window, tokens],
     text(fill: accent)[02.], [extending it: CLAUDE.md, skills, connectors],
     text(fill: accent)[03.], [your turn: a plotting skill],
-    text(fill: accent)[04.], [where does what live: wiki, git, skills #text(fill: muted)[— your question]],
+    text(fill: accent)[04.], [where does what live: wiki, git, skills],
     text(fill: accent)[05.], [memory and handover],
     text(fill: accent)[06.], [agents at the instrument],
     text(fill: accent)[07.], [where it goes wrong],
@@ -71,6 +71,8 @@
   #v(0.3cm)
   #note[this is how i work, and how people i know work. not best practice: there is none yet.\
   the field moves monthly, and so do my opinions. interrupt me.]
+  #v(0.15cm)
+  #note(size: 10pt)[the small numbers next to the page number: sources, in resources.md in the repo.]
 ]
 
 #slide(section: "the one idea of today")[
@@ -152,7 +154,7 @@
   #note[my default loop: the chat writes the markdown brief, the agent executes it. more on my setup in a minute.]
 ]
 
-#slide(section: "01. head and body")[
+#slide(section: "01. head and body", refs: (4,))[
   #v(0.1cm)
   #grid(
     columns: (1fr, 7.2cm, 1fr),
@@ -186,7 +188,7 @@
   #note[same head, different body, different animal. most of today is about the body.]
 ]
 
-#slide(section: "01. what is already on your plan")[
+#slide(section: "01. what is already on your plan", refs: (1, 2))[
   #v(0.05cm)
   #table-panel(
     keyw: 8.4em, size: 11.5pt,
@@ -220,7 +222,7 @@
   #b([one unit of work per session, then /journal], sub: [a skill that logs the session. the next one reads it first], size: 13pt)
 ]
 
-#slide(section: "01. swap the head, swap the body")[
+#slide(section: "01. swap the head, swap the body", refs: (5, 6, 7, 8, 9))[
   #v(0.2cm)
   #grid(
     columns: (1fr, 1fr),
@@ -228,7 +230,7 @@
     {
       text(size: 15pt, fill: accent)[open-weight heads]
       v(0.5em)
-      b([deepseek v4.x · glm-5.3 · qwen · kimi], sub: [mostly from china, mostly very good], size: 12.5pt)
+      b([deepseek v4.x · glm-5.3 · qwen 4 · kimi], sub: [mostly from china, mostly very good. qwen4-35b-a3b: open since dec 2026, fits one good gpu], size: 12.5pt)
       b([ollama · lm studio · vllm], sub: [on a laptop, a workstation, a university gpu], size: 12.5pt)
     },
     {
@@ -243,9 +245,10 @@
   #v(0.3cm)
   #b([your data never leaves the building], sub: [unpublished results, industry partners, anything under an nda], size: 13pt)
   #b([the weights do not change under you], sub: [a pinned model is a reproducible method. a cloud model is updated whenever], size: 13pt)
+  #b([cheap helpers], sub: [a small local head as a subagent: sorting, summarising, first passes. the big head checks], size: 13pt)
 ]
 
-#slide(section: "01. is good enough good enough?")[
+#slide(section: "01. is good enough good enough?", refs: (11, 12))[
   #v(0.05cm)
   #block(fill: panel, inset: (x: 14pt, y: 11pt), radius: 2pt, width: 100%)[
     #text(size: 13pt, fill: accent)["schnell und absolut good enough für alles, was ich damit treibe."]
@@ -274,7 +277,7 @@
   deepseek row as read on air. the leaderboard moves: developer.android.com/bench]
 ]
 
-#slide(section: "01. ask a second head")[
+#slide(section: "01. ask a second head", refs: (13, 14))[
   #v(0.1cm)
   #grid(
     columns: (1fr, 1fr),
@@ -294,13 +297,13 @@
 ]
 
 #opt[
-#slide(section: "01. where to compare")[
+#slide(section: "01. where to compare", refs: (10, 14, 15, 33))[
   #v(0.3cm)
   #table-panel(
     keyw: 13.5em, size: 12.5pt,
     text(fill: accent)[artificial analysis], [leaderboards, open vs closed over time, cost per task],
     text(fill: accent)[openrouter], [one account, hundreds of models. ask five heads the same question],
-    text(fill: accent)[llmfit], [#raw("uvx llmfit") #h(0.3em) which models actually fit on this machine],
+    text(fill: accent)[llmfit], [#raw("uvx llmfit") #h(0.3em) what fits here. rough scores, a dated default list],
   )
   #v(0.45cm)
   #b([same model name, different model],
@@ -308,11 +311,12 @@
   #b([could e-conversion host a head for all of us?],
     sub: [one model on our own hardware, behind whatever body you like. something to discuss, not a promise], size: 13pt)
   #v(0.2cm)
-  #note[benchmarks tell half the story. the other half is your own task: try it on that.]
+  #b([your own benchmark],
+    sub: [five questions from your work with answers you know. every new head gets them. leaderboards are the other half], size: 13pt)
 ]
 ]
 
-#slide(section: "01. how much fits in its head")[
+#slide(section: "01. how much fits in its head", refs: (16, 17, 18))[
   #v(0.1cm)
   #table-panel(
     keyw: 17.5em, size: 12pt,
@@ -334,7 +338,7 @@
   and on your own hardware, the memory.]
 ]
 
-#slide(section: "01. a full head is not a clear head")[
+#slide(section: "01. a full head is not a clear head", refs: (19, 20))[
   #v(0.5cm)
   #align(center)[
     #big[it gets worse long before it is full]
@@ -342,12 +346,12 @@
   #v(0.6cm)
   #b([the same question, two prompts], sub: [the 300 tokens that matter, or the whole 113k-token history: all 18 models tested did better on the short one], size: 13.5pt)
   #b([the almost-right paragraph hurts most], sub: [distractors cost more the longer the input. the old version of the script, last month's calibration], size: 13.5pt)
-  #b([compaction is a summary you did not write], sub: [it keeps going, and forgets what it judged unimportant. you decide better what matters], size: 13.5pt)
+  #b([compaction is a summary you did not write], sub: [it forgets what it judged unimportant. every body does it differently: a summary, a handover, a memory store (mem0, honcho). you decide better what matters], size: 13.5pt)
   #v(0.2cm)
   #note(size: 9.5pt)[hong, troynikov, huber, "context rot", chroma, jul 2025. older models, same direction since.]
 ]
 
-#slide(section: "01. curated beats more")[
+#slide(section: "01. curated beats more", refs: (21,))[
   #v(0.5cm)
   #align(center)[
     #text(size: 18pt, fill: accent)["more data beats clever algorithms,\ but better data beats more data."]
@@ -359,7 +363,7 @@
   #b([one page of what matters beats the whole folder], sub: [what is ground truth, what it must not touch, how we do things here], size: 14pt)
 ]
 
-#slide(section: "01. what fills it, and what to do")[
+#slide(section: "01. what fills it, and what to do", refs: (22,))[
   #v(0.1cm)
   #block(fill: panel, inset: (x: 13pt, y: 11pt), radius: 2pt, width: 100%)[
     #set text(size: 11pt)
@@ -381,7 +385,7 @@
   #note[the rest of this workshop is how to fill the window well: CLAUDE.md, skills, connectors, handovers.]
 ]
 
-#slide(section: "01. the currency is tokens")[
+#slide(section: "01. the currency is tokens", refs: (3,))[
   #v(0.1cm)
   #b([you are not billed per question, you are billed per token],
     sub: [and every turn re-sends the conversation: a long session costs more per message than a short one], size: 13pt)
@@ -436,7 +440,7 @@
   #note(size: 13pt)[rule of thumb: if you explain the same thing twice, write it down instead.]
 ]
 
-#slide(section: "02. three levels of CLAUDE.md")[
+#slide(section: "02. three levels of CLAUDE.md", refs: (23,))[
   #v(0.25cm)
   #stack(
     spacing: 0.5cm,
@@ -460,7 +464,7 @@
   #note[they stack. the narrow file wins.]
 ]
 
-#slide(section: "02. level 2 — a domain: proposals")[
+#slide(section: "02. level 2 — a domain: proposals", refs: (23,))[
   #v(0.15cm)
   #excerpt(
     [proposals/CLAUDE.md #h(0.5em) #text(fill: dim)[(excerpt, dec 2026)]], size: 11pt,
@@ -476,7 +480,7 @@
   #note[every review comment i got tired of receiving. the writing-voice section was distilled\ by the agent from my own proposals, then corrected by me.]
 ]
 
-#slide(section: "02. a CLAUDE.md for a lab project")[
+#slide(section: "02. a CLAUDE.md for a lab project", refs: (23,))[
   #v(0.15cm)
   #excerpt(
     [templates/CLAUDE.experimental.md #h(0.5em) #text(fill: dim)[(excerpt)]],
@@ -491,7 +495,24 @@
   #note[the useful half of this file is the prohibitions. name what it must not touch.]
 ]
 
-#slide(section: "02. skills and servers i use")[
+#opt[
+#slide(section: "02. what the studies say about these files", refs: (24, 25, 26))[
+  #v(0.2cm)
+  #b([short, and written by you],
+    sub: [written by people: +4 % solved tasks. written by the agent itself: slightly worse. both: +20 % cost], size: 13pt)
+  #b([it saves time when people maintain it],
+    sub: [on real repositories: median runtime −29 %, output tokens −17 %], size: 13pt)
+  #b([most files say how to build, few say what not to break],
+    sub: [security or performance: in one file of seven. in a lab: name what it must not touch], size: 13pt)
+  #b([one fact, one place],
+    sub: [the CLAUDE.md says one thing, the wiki another, the code a third: it picks one and does not tell you], size: 13pt)
+  #v(0.2cm)
+  #note(size: 9.5pt)[arxiv: gloaguen et al. 2602.11988 · lulla et al. 2601.20404 · chatlatanagulchai et al. 2511.12884.\
+  coding agents on code repositories. the lab is my extrapolation.]
+]
+]
+
+#slide(section: "02. skills and servers i use", refs: (28, 29, 30, 31))[
   #v(0.15cm)
   #table-panel(
     keyw: 7.6em, size: 11.5pt,
@@ -508,7 +529,7 @@
     sub: [your library, your database, one day your instrument], size: 13pt)
 ]
 
-#slide(section: "02. the lab notebook as a connector")[
+#slide(section: "02. the lab notebook as a connector", refs: (31, 32, 33))[
   #v(0.2cm)
   #b([e-conversion runs an mcp server for elabftw],
     sub: [behind a registration page: paste your elabftw url and api key once, get a personal mcp url, valid 30 days], size: 13.5pt)
@@ -556,7 +577,7 @@
   #note[every group has this conversation. every year. with every student.]
 ]
 
-#slide(section: "03. i have the same conversation with my agent")[
+#slide(section: "03. i have the same conversation with my agent", refs: (28,))[
   #v(0.15cm)
   #excerpt(
     [my prompts, october to december 2026], size: 11.5pt,
@@ -570,7 +591,7 @@
   #note[it never gets offended. it also never remembers, unless you write it down.]
 ]
 
-#slide(section: "03. a skill is that conversation, written down once")[
+#slide(section: "03. a skill is that conversation, written down once", refs: (28, 34, 35))[
   #v(0.2cm)
   #grid(
     columns: (1fr, 1.1fr),
@@ -660,7 +681,7 @@
   #note[i have to know where the knowledge is, and how to save it. for code, analysis and measurements.]
 ]
 
-#slide(section: "04. there is not one thing called documentation")[
+#slide(section: "04. there is not one thing called documentation", refs: (36,))[
   #note[often in science: one giant notebook full of equations is the whole documentation. there are four kinds.]
   #v(0.25cm)
   #let cell(title, purpose, analogy, lab) = block(
@@ -684,7 +705,7 @@
   #note(size: 9.5pt)[after the divio documentation system by daniele procida, now diátaxis (diataxis.fr)]
 ]
 
-#slide(section: "04. where each kind lives")[
+#slide(section: "04. where each kind lives", refs: (36, 37))[
   #v(0.05cm)
   #block(fill: panel, inset: (x: 13pt, y: 11pt), radius: 2pt, width: 100%)[
     #set text(size: 11.5pt)
@@ -727,7 +748,7 @@
 ]
 
 #opt[
-#slide(section: "04. what an agent-written wiki looks like")[
+#slide(section: "04. what an agent-written wiki looks like", refs: (38,))[
   #v(0.15cm)
   #block(fill: panel, inset: (x: 14pt, y: 12pt), radius: 2pt, width: 100%)[
     #set text(size: 11.5pt)
@@ -748,7 +769,7 @@
 ]
 ]
 
-#slide(section: "04. git, the essence")[
+#slide(section: "04. git, the essence", refs: (39,))[
   #v(0.15cm)
   #b([repo, commit, diff], sub: [a folder with a history. a commit is a save point. a diff shows exactly what changed], size: 13.5pt)
   #b([git is the undo button for your agent], sub: [commit before you let it loose. git diff shows what it really did. one command takes it back], size: 13.5pt)
@@ -758,7 +779,7 @@
   #note[no git course today: github.com/git-guides. and your agent knows git better than most of us.]
 ]
 
-#slide(section: "04. github and gitlab: git, online")[
+#slide(section: "04. github and gitlab: git, online", refs: (40, 41, 42))[
   #v(0.15cm)
   #grid(
     columns: (1fr, 1fr),
@@ -784,7 +805,7 @@
   #note[you need a github account anyway: the issues of nearly every package you use live there.]
 ]
 
-#slide(section: "04. code has a life cycle")[
+#slide(section: "04. code has a life cycle", refs: (42,))[
   #v(0.1cm)
   #align(center)[
     #text(size: 15pt)[personal repo #text(fill: accent)[→] group repo #text(fill: accent)[→] public]
@@ -799,7 +820,7 @@
   #note(size: 11.5pt)["we have important code pieces of how to do something that are not even inside a repository." — me, 2022]
 ]
 
-#slide(section: "04. a home for the group's skills")[
+#slide(section: "04. a home for the group's skills", refs: (29, 43))[
   #v(0.25cm)
   #b([one repo with the skills your group's agents use], sub: [a claude code plugin on github or gitlab. install once: #raw("/plugin install group-skills --marketplace <owner>/<repo>")], size: 13.5pt)
   #b([a tool and its skill belong together], sub: [my hpc-tools: the script and the skill that drives it, in one repo, versioned together], size: 13.5pt)
@@ -834,7 +855,7 @@
   #note[so the same habit, one more time: write it down where the next reader looks.]
 ]
 
-#slide(section: "05. before, during, after")[
+#slide(section: "05. before, during, after", refs: (46,))[
   #v(0.2cm)
   #grid(
     columns: (1fr, 1fr, 1fr),
@@ -865,7 +886,7 @@
   #note[the same habit three times: write it down. it reads faster than you can explain,\ and it outlives the context window.]
 ]
 
-#slide(section: "05. your own agent: the journal")[
+#slide(section: "05. your own agent: the journal", refs: (28,))[
   #v(0.15cm)
   #excerpt(
     [journal/2026-11-28.md], size: 11pt,
@@ -907,7 +928,7 @@
   [orthogonal boxes never see it. #text(fill: muted)[that is why it survived this long]],
 )
 
-#slide(section: "05. the prompt that writes one")[
+#slide(section: "05. the prompt that writes one", refs: (28,))[
   #v(0.15cm)
   #excerpt(
     [exercises/03-handover/prompt.md #h(0.5em) #text(fill: dim)[(excerpt)]], size: 11.5pt,
@@ -946,7 +967,7 @@
 
 #if cfg.cases.sim_loop { include "cases/sim_loop.typ" }
 
-#slide(section: "06. a ladder for the lab")[
+#slide(section: "06. a ladder for the lab", refs: (31, 47))[
   #v(0.25cm)
   #b([#text(fill: accent)[1] #h(0.3em) it reads],
     sub: [instrument exports, logs, the elabftw entry. any agent, today], size: 14pt)
@@ -961,7 +982,7 @@
 ]
 
 #opt[
-#slide(section: "06. the model hardware standard")[
+#slide(section: "06. the model hardware standard", refs: (47,))[
   #v(0.2cm)
   #b([anthropic, research preview, 27 aug 2026],
     sub: [started with hhmi janelia. "a shared specification for ai agents to safely operate physical devices"], size: 13.5pt)
@@ -994,7 +1015,7 @@
 
 #if cfg.cases.near_misses { include "cases/near_misses.typ" }
 
-#slide(section: "07. where it goes wrong, in a lab")[
+#slide(section: "07. where it goes wrong, in a lab", refs: (48,))[
   #v(0.2cm)
   #b([it will happily fit noise],
     sub: [nothing in the loop tells it the data was garbage. look at the raw data first], size: 14pt)
@@ -1018,31 +1039,33 @@
 
 #slide(section: "further reading")[
   #v(0.05cm)
-  #let r(who, what, where) = {
-    grid(columns: (1fr,), row-gutter: 0.15em,
-      text(size: 11.5pt)[#who #h(0.3em) #text(fill: accent)[#what]],
-      text(size: 9.5pt, fill: muted)[#where])
-    v(0.3em)
+  #let r(n, who, what, where) = {
+    grid(columns: (3.2em, 1fr),
+      text(size: 9.5pt, fill: dim)[#n],
+      grid(columns: (1fr,), row-gutter: 0.45em,
+        text(size: 11.5pt)[#who #h(0.3em) #text(fill: accent)[#what]],
+        text(size: 9.5pt, fill: muted)[#where]))
+    v(0.1em)
   }
-  #r([b. rolauffs et al.], [rethinking the scientific method in the age of ai],
+  #r([48], [b. rolauffs et al.], [rethinking the scientific method in the age of ai],
      [nature reviews bioengineering, january 2026 #h(0.5em)·#h(0.5em) the basis of the risk slides])
-  #r([l. tang et al. (google)], [wikiskill: agent experience compiled into persistent knowledge],
+  #r([38], [l. tang et al. (google)], [wikiskill: agent experience compiled into persistent knowledge],
      [arxiv 2608.27454, august 2026])
-  #r([anthropic], [previewing the model hardware standard], [anthropic.com/news/model-hardware-standard-research-preview, 27 august 2026])
-  #r([m. zechner], [what i learned building an opinionated and minimal coding agent], [mariozechner.at, november 2025 #h(0.5em)·#h(0.5em) the pi harness])
-  #r([fission-ai], [openspec: spec-driven development for coding agents], [github.com/fission-ai/openspec])
-  #r([k. hong, a. troynikov, j. huber (chroma)], [context rot: how increasing input tokens impacts llm performance], [trychroma.com/research/context-rot, july 2025])
-  #r([google android], [android bench 2.0 · artificial analysis], [developer.android.com/bench #h(0.5em)·#h(0.5em) artificialanalysis.ai])
-  #r([t. pritlove, r. stockmann et al.], [freakshow fs315 "handtaschenwaldi"], [freakshow.fm, 25 november 2026, chapter "ai coding performance" (german)])
+  #r([47], [anthropic], [previewing the model hardware standard], [anthropic.com/news/model-hardware-standard-research-preview, 27 august 2026])
+  #r([6], [m. zechner], [what i learned building an opinionated and minimal coding agent], [mariozechner.at, november 2025 #h(0.5em)·#h(0.5em) the pi harness])
+  #r([46], [fission-ai], [openspec: spec-driven development for coding agents], [github.com/fission-ai/openspec])
+  #r([19], [k. hong, a. troynikov, j. huber (chroma)], [context rot], [trychroma.com/research/context-rot, july 2025])
+  #r([12, 15], [google android], [android bench 2.0 · artificial analysis], [developer.android.com/bench #h(0.5em)·#h(0.5em) artificialanalysis.ai])
+  #r([11], [t. pritlove, r. stockmann et al.], [freakshow fs315 "handtaschenwaldi"], [freakshow.fm, 25 november 2026, chapter "ai coding performance" (german)])
   #v(0.1cm)
-  #note(size: 11pt)[all links, and everything else the slides mention: resources.md in the repo]
+  #note(size: 11pt)[all links, and everything else the slides mention: resources.md in the repo, by number]
 ]
 
 #slide(section: "colophon")[
   #v(0.2cm)
   #text(size: 17pt, fill: accent)[i did not write this talk either]
   #v(0.5cm)
-  #b([what i gave it], sub: [a braindump, last workshop's repo, a colleague's deck, a podcast transcript, one keynote slide, three months of my journals and prompts, my CLAUDE.md files and skills, a review from our team lead], size: 13pt)
+  #b([what i gave it], sub: [a braindump, last workshop's repo, a colleague's deck, a podcast transcript, one keynote slide, three months of my journals and prompts, my CLAUDE.md files and skills, reviews from our team lead and an open-models colleague], size: 13pt)
   #b([what it gave back], sub: [the agenda, every slide, the exercises, the new skills, the repo, this sentence], size: 13pt)
   #b([what i did], sub: [picked the topics, argued with the drafts, pressed compile], size: 13pt)
   #v(0.5cm)

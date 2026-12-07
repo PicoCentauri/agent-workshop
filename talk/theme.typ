@@ -43,10 +43,15 @@
   v(0.7em)
 }
 
-#let slide(section: none, body) = {
+// refs: numbers of entries in resources.md, shown small next to the page number
+#let refs-mark(refs) = place(bottom + right, dx: -1.1cm, dy: 0.62cm,
+  text(size: 8pt, fill: dim)[#refs.map(str).join(" · ")])
+
+#let slide(section: none, refs: (), body) = {
   pagebreak(weak: true)
   if section != none { head(section) }
   body
+  if refs.len() > 0 { refs-mark(refs) }
 }
 
 // a bullet with an optional muted subline

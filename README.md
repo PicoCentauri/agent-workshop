@@ -73,9 +73,9 @@ layout, the exercises, the synthetic data, the new skills, and this README.
 
 My contribution was a braindump, my last workshop, a colleague's deck, a podcast
 transcript, a keynote slide with two cartoon heads, my journals and prompts from
-the last three months, my own `CLAUDE.md` files and skills, a review of the slides by
-our team lead, and several rounds of "no, not like that". The `journal` and `wiki`
-skills are mine, from before.
+the last three months, my own `CLAUDE.md` files and skills, reviews of the slides by
+our team lead and by a colleague who knows open models, and several rounds of "no,
+not like that". The `journal` and `wiki` skills are mine, from before.
 
 The talk argues that you should be able to check what an agent produced, so the
 sources, the prompts' results and the history are all here. Check them.

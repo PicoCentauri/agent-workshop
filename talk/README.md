@@ -15,6 +15,10 @@ typst compile slides.typ          # -> slides.pdf
 `short: true` in `config.typ` removes every slide wrapped in `opt[...]` for the
 90-minute version, and `mins(long, short)` in `slides.typ` switches the minutes on the task slides; set `pause: none` there too, or the break slide stays. A case study is switched off with `cases: (sim_loop: false, ...)`.
 
+`#slide(section: "...", refs: (12, 15))[...]` prints the numbers of entries in
+`../resources.md` small, next to the page number. When you add or reorder entries there,
+update the `refs:` on the slides and the numbers on the further-reading slide.
+
 To add an audience-specific example, put it in `cases/<name>.typ` (start the file
 with `#import "../theme.typ": *`), add a switch to `config.typ`, and include it in
 `slides.typ` with `#if cfg.cases.<name> { include "cases/<name>.typ" }`.
