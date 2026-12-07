@@ -1,9 +1,6 @@
 # agents at the bench
 
-Material for a two-hour workshop on AI agents for experimental scientists, first
-given to an experimental group in the e-conversion cluster (TUM) in December 2026,
-written so it can be given again to other groups.
-
+Material for an e-conversion data intelligence workshop on AI agents in experimental labs.
 It follows [agents in the lab](https://github.com/PicoCentauri/agentic-ai-workshop),
 a one-hour version for a theory group.
 
