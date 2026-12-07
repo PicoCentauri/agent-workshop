@@ -7,7 +7,7 @@
   team:    "data intelligence, e-conversion",
   footer:  "e-conversion // tum",
   shell:   "philip@e-conversion:~$",
-  date:    "2026-12-08",
+  date:    "2026-12-15",
   repo:    "github.com/picocentauri/agent-workshop",
   mail:    "philip.loche@tum.de",
   matrix:  "@go59git:tum.de",
