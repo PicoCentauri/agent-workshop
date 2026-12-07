@@ -33,7 +33,7 @@ collected on a whiteboard if there is one, otherwise out loud into a shared note
 | 00 | who is in the room, the one idea | 10 | a round: what you use it for, where you are uncomfortable (8 min) |
 | 01 | agents: chat or agent, head and body, my setup, open models, the context window, tokens | 17 | a tour of the Claude app on my laptop; a game (if there is time): how many questions until it is wrong in your field? |
 | 02 | extending it: CLAUDE.md, skills, connectors, eLabFTW | 11 | your lab notebook as a connector |
-| 03 | **your turn: a plotting skill** | 24 | Claude Code on my laptop, then [`exercises/01-plot-skill`](exercises/01-plot-skill) in pairs (18 min) |
+| 03 | **creating a plotting skill** | 24 | Claude Code on my laptop, then [`exercises/01-plot-skill`](exercises/01-plot-skill) in pairs (18 min) |
 | | break | 10 | still building? keep going |
 | 04 | **where does what live**: four kinds of documentation, wiki, git, a home for skills | 22 | [`exercises/02-knowledge-base`](exercises/02-knowledge-base): where your stuff lives, mapped together (8 min) |
 | 05 | memory and handover | 14 | a handover on my laptop, then [`exercises/03-handover`](exercises/03-handover) (7 min) |

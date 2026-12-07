@@ -71,58 +71,61 @@ Checked December 2026; this field moves monthly, so check again before you rely 
     Agents (2026): https://arxiv.org/abs/2601.20404
 26. Chatlatanagulchai et al., Agent READMEs: An Empirical Study of Context Files for
     Agentic Coding (2025): https://arxiv.org/abs/2511.12884
-27. Not on the slides, often cited for "structure matters": McMillan, Instruction Adherence
+27. r/ClaudeCode, where people who use Claude Code every day compare notes; a good place
+    to keep up. One discussion there: keep CLAUDE.md simple and specific to the project, since
+    the agent already knows the basics: https://www.reddit.com/r/ClaudeCode/s/9YiNxK2z3D
+28. Not on the slides, often cited for "structure matters": McMillan, Instruction Adherence
     in Coding Agent Configuration Files (2026), https://arxiv.org/abs/2605.10039. It found no
     detectable effect of file size, placement, splitting or conflicts.
-28. The skills from the slides (`journal`, `wiki`, `sci-plot`, `handover`): [`skills/`](skills)
-29. My HPC tools, a script and the skill that drives it in one repo:
+29. The skills from the slides (`journal`, `wiki`, `sci-plot`, `handover`): [`skills/`](skills)
+30. My HPC tools, a script and the skill that drives it in one repo:
     https://github.com/PicoCentauri/hpc-tools
-30. Zotero as context for an agent (MCP server): https://github.com/54yyyu/zotero-mcp
-31. eLabFTW documentation, including the REST API: https://doc.elabftw.net
-32. elabrmcp, the eLabFTW MCP server the cluster runs behind a registration proxy
+31. Zotero as context for an agent (MCP server): https://github.com/54yyyu/zotero-mcp
+32. eLabFTW documentation, including the REST API: https://doc.elabftw.net
+33. elabrmcp, the eLabFTW MCP server the cluster runs behind a registration proxy
     (bring your own API key, profiles read-only / hybrid / full):
     https://github.com/MarvinLuepke/elabR/tree/main/mcp/elabrmcp
-33. Atlas, the e-conversion research assistant (papers, PIs, eLabFTW, DataTagger), also
+34. Atlas, the e-conversion research assistant (papers, PIs, eLabFTW, DataTagger), also
     usable as an MCP connector in Claude: https://atlas.e-conversion.de
 
 ## a plotting skill
 
-34. More skills to read and adapt: https://github.com/anthropics/skills (in Claude Code:
+35. More skills to read and adapt: https://github.com/anthropics/skills (in Claude Code:
     `/plugin marketplace add anthropics/skills`)
-35. Okabe & Ito, colour-universal design palette: https://jfly.uni-koeln.de/color/
+36. Okabe & Ito, colour-universal design palette: https://jfly.uni-koeln.de/color/
 
 ## where things live
 
-36. The four kinds of documentation (tutorials, how-to guides, reference, explanation):
+37. The four kinds of documentation (tutorials, how-to guides, reference, explanation):
     the Divio documentation system by Daniele Procida, https://documentation.divio.com,
     continued as Diátaxis, https://diataxis.fr
-37. Where raw data goes when you publish: NOMAD https://nomad-lab.eu · Zenodo https://zenodo.org
-38. WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill
+38. Where raw data goes when you publish: NOMAD https://nomad-lab.eu · Zenodo https://zenodo.org
+39. WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill
     Evolution, Tang et al., arXiv:2608.27454 (Aug 2026): https://arxiv.org/abs/2608.27454
-39. Git basics: https://github.com/git-guides
-40. TUM's GitLab at the LRZ: https://gitlab.lrz.de
-41. The GitHub and GitLab marks on the slides: Simple Icons (CC0), https://simpleicons.org;
+40. Git basics: https://github.com/git-guides
+41. TUM's GitLab at the LRZ: https://gitlab.lrz.de
+42. The GitHub and GitLab marks on the slides: Simple Icons (CC0), https://simpleicons.org;
     the trademarks belong to GitHub and GitLab
-42. proespm-py3, the group's dashboard software: https://github.com/matkrin/proespm-py3
-43. A starter repo for a group's skills (Claude Code plugin marketplace):
+43. proespm-py3, the group's dashboard software: https://github.com/matkrin/proespm-py3
+44. A starter repo for a group's skills (Claude Code plugin marketplace):
     [`templates/group-skills`](templates/group-skills); plugin docs:
     https://code.claude.com/docs/en/plugin-marketplaces
-44. Not on the slides: a heavier take on a group's shared toolbox, a curated conda-forge
+45. Not on the slides: a heavier take on a group's shared toolbox, a curated conda-forge
     channel the agent installs from, https://github.com/jan-janssen/conda-forge-contribution
-45. Not on the slides: Obsidian, a folder of markdown files as a personal wiki: https://obsidian.md
+46. Not on the slides: Obsidian, a folder of markdown files as a personal wiki: https://obsidian.md
 
 ## memory and handover
 
-46. OpenSpec, spec-driven development for coding agents: https://github.com/Fission-AI/OpenSpec
+47. OpenSpec, spec-driven development for coding agents: https://github.com/Fission-AI/OpenSpec
 
 ## instruments
 
-47. Model Hardware Standard, research preview (Anthropic, 27 Aug 2026):
+48. Model Hardware Standard, research preview (Anthropic, 27 Aug 2026):
     https://www.anthropic.com/news/model-hardware-standard-research-preview
     (waitlist: https://modelhardwarestandard.com)
 
 ## risks and good practice
 
-48. B. Rolauffs, R. Kato, M. L. Hart, C. Raimondo, M. C. Walsh, *Rethinking the
+49. B. Rolauffs, R. Kato, M. L. Hart, C. Raimondo, M. C. Walsh, *Rethinking the
     scientific method in the age of AI*, Nature Reviews Bioengineering (January 2026).
     The basis of a colleague's workshop that the risk slides draw on.
