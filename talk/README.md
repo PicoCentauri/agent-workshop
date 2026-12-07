@@ -17,7 +17,7 @@ typst compile slides.typ          # -> slides.pdf
 
 `#slide(section: "...", refs: (12, 15))[...]` prints "refs" and the numbers of entries in
 `../resources.md` in the footer, next to the page number. When you add or reorder entries there,
-update the `refs:` on the slides and the numbers on the further-reading slide.
+update the `refs:` on the slides.
 
 To add an audience-specific example, put it in `cases/<name>.typ` (start the file
 with `#import "../theme.typ": *`), add a switch to `config.typ`, and include it in

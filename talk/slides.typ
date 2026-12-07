@@ -697,7 +697,7 @@
     gutter: 0.35cm,
     cell([tutorials], [learning], ["teaching a child to cook"], [your first cv measurement. your first job on the cluster]),
     cell([how-to guides], [a task], ["a recipe"], [calibrate the reference electrode. fit an impedance spectrum]),
-    cell([explanation], [understanding], ["an essay on the history of cooking"], [why we polish the electrode this way. why this model]),
+    cell([explanation], [understanding], ["an essay on the history of cooking"], [why we do tip forming this way. why this model]),
     cell([reference], [information], ["an encyclopaedia entry on an ingredient"], [the paper, the manual, the sample record, the api docs]),
   )
   #v(0.15cm)
@@ -1035,30 +1035,6 @@
   b([what did we not answer?], sub: [that is the next workshop], size: 14pt),
   ends: [slides, exercises and skills: #cfg.repo],
 )
-
-#slide(section: "further reading")[
-  #v(0.05cm)
-  #let r(n, who, what, where) = {
-    grid(columns: (3.2em, 1fr),
-      text(size: 9.5pt, fill: dim)[#n],
-      grid(columns: (1fr,), row-gutter: 0.45em,
-        text(size: 11.5pt)[#who #h(0.3em) #text(fill: accent)[#what]],
-        text(size: 9.5pt, fill: muted)[#where]))
-    v(0.1em)
-  }
-  #r([49], [b. rolauffs et al.], [rethinking the scientific method in the age of ai],
-     [nature reviews bioengineering, january 2026 #h(0.5em)·#h(0.5em) the basis of the risk slides])
-  #r([39], [l. tang et al. (google)], [wikiskill: agent experience compiled into persistent knowledge],
-     [arxiv 2608.27454, august 2026])
-  #r([48], [anthropic], [previewing the model hardware standard], [anthropic.com/news/model-hardware-standard-research-preview, 27 august 2026])
-  #r([6], [m. zechner], [what i learned building an opinionated and minimal coding agent], [mariozechner.at, november 2025 #h(0.5em)·#h(0.5em) the pi harness])
-  #r([47], [fission-ai], [openspec: spec-driven development for coding agents], [github.com/fission-ai/openspec])
-  #r([19], [k. hong, a. troynikov, j. huber (chroma)], [context rot], [trychroma.com/research/context-rot, july 2025])
-  #r([12, 15], [google android], [android bench 2.0 · artificial analysis], [developer.android.com/bench #h(0.5em)·#h(0.5em) artificialanalysis.ai])
-  #r([11], [t. pritlove, r. stockmann et al.], [freakshow fs315 "handtaschenwaldi"], [freakshow.fm, 25 november 2026, chapter "ai coding performance" (german)])
-  #v(0.1cm)
-  #note(size: 11pt)[all links, and everything else the slides mention: resources.md in the repo, by number]
-]
 
 #slide(section: "colophon")[
   #v(0.2cm)
