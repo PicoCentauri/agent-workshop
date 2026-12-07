@@ -461,7 +461,7 @@
     ],
   )
   #v(0.4cm)
-  #note[they stack. the narrow file wins. skip what it already knows:\ write where things are, and what is different here.]
+  #note[they stack. the narrow file wins. "write clean code" changes nothing: it knows.\ write where things are, and what is different here.]
 ]
 
 #slide(section: "02. level 2 — a domain: proposals", refs: (23,))[
@@ -480,7 +480,7 @@
   #note[every review comment i got tired of receiving. the writing-voice section was distilled\ by the agent from my own proposals, then corrected by me.]
 ]
 
-#slide(section: "02. a CLAUDE.md for a lab project", refs: (23,))[
+#slide(section: "02. a CLAUDE.md for a lab project", refs: (23, 27))[
   #v(0.15cm)
   #excerpt(
     [templates/CLAUDE.experimental.md #h(0.5em) #text(fill: dim)[(excerpt)]],
@@ -492,7 +492,7 @@
     [#cmd[] distinguish measured / computed / assumed, inline.],
   )
   #v(0.4cm)
-  #note[the useful half of this file is the prohibitions. name what it must not touch.]
+  #note[the useful half of this file is the prohibitions. name what it must not touch.\ what must never happen: a permission rule too. a line is followed mostly, a rule always.]
 ]
 
 #opt[

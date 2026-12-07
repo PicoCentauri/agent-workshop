@@ -72,8 +72,11 @@ Checked December 2026; this field moves monthly, so check again before you rely 
 26. Chatlatanagulchai et al., Agent READMEs: An Empirical Study of Context Files for
     Agentic Coding (2025): https://arxiv.org/abs/2511.12884
 27. r/ClaudeCode, where people who use Claude Code every day compare notes; a good place
-    to keep up. One discussion there: keep CLAUDE.md simple and specific to the project, since
-    the agent already knows the basics: https://www.reddit.com/r/ClaudeCode/s/9YiNxK2z3D
+    to keep up. One discussion there, "Most CLAUDE.md files are too generic to change
+    anything": "write clean code" changes nothing; the lines that matter are the ones only
+    your project knows (exact commands, gotchas, what "done" means). Start from `/init`, then
+    cut; add a line when you correct the same thing twice; what must never happen goes in a
+    hook or permission rule: https://www.reddit.com/r/ClaudeCode/s/9YiNxK2z3D
 28. Not on the slides, often cited for "structure matters": McMillan, Instruction Adherence
     in Coding Agent Configuration Files (2026), https://arxiv.org/abs/2605.10039. It found no
     detectable effect of file size, placement, splitting or conflicts.
