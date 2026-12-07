@@ -72,7 +72,7 @@
   #note[this is how i work, and how people i know work. not best practice: there is none yet.\
   the field moves monthly, and so do my opinions. interrupt me.]
   #v(0.15cm)
-  #note(size: 10pt)[the small numbers next to the page number: sources, in resources.md in the repo.]
+  #note(size: 10pt)[“refs” next to the page number: sources, numbered in resources.md in the repo.]
 ]
 
 #slide(section: "the one idea of today")[

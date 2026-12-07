@@ -18,14 +18,17 @@
     margin: (x: 2.0cm, top: 1.4cm, bottom: 1.2cm),
     footer: context {
       set text(size: 8pt, fill: dim)
+      let n = counter(page).get().at(0)
+      let pad(k) = if k < 10 { "0" + str(k) } else { str(k) }
+      // sources of this slide: metadata left by slide(refs: ...)
+      let found = query(<slide-refs>).filter(m => m.location().page() == here().page())
+      let refs = if found.len() > 0 { found.first().value } else { () }
       grid(
-        columns: (1fr, 1fr),
-        align(left)[#cfg.footer],
-        align(right)[
-          #let n = counter(page).get().at(0)
-          #let pad(k) = if k < 10 { "0" + str(k) } else { str(k) }
-          #pad(n)
-        ],
+        columns: (1fr, auto, 2.2em),
+        align: (left, right, right),
+        cfg.footer,
+        if refs.len() > 0 [refs #refs.map(str).join(" · ") #h(0.4em)\/\/],
+        pad(n),
       )
     },
   )
@@ -43,9 +46,8 @@
   v(0.7em)
 }
 
-// refs: numbers of entries in resources.md, shown small next to the page number
-#let refs-mark(refs) = place(bottom + right, dx: -1.1cm, dy: 0.62cm,
-  text(size: 8pt, fill: dim)[#refs.map(str).join(" · ")])
+// refs: numbers of entries in resources.md, shown in the footer next to the page number
+#let refs-mark(refs) = [#metadata(refs) <slide-refs>]
 
 #let slide(section: none, refs: (), body) = {
   pagebreak(weak: true)
